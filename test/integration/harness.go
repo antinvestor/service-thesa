@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pitabwire/frame/v2/security/interceptors/httptor"
-	"github.com/pitabwire/frame/v2/security/openid"
+	"github.com/pitabwire/frame/v3/security/interceptors/httptor"
+	"github.com/pitabwire/frame/v3/security/openid"
 
 	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/analytics"
