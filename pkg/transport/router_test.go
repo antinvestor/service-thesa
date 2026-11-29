@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pitabwire/frame/v2/security"
+	"github.com/pitabwire/frame/v3/security"
 
 	"github.com/antinvestor/service-thesa/pkg/config"
 	"github.com/antinvestor/service-thesa/model"
