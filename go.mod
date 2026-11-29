@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/getkin/kin-openapi v0.145.0
 	github.com/golang-jwt/jwt/v5 v5.3.1
-	github.com/pitabwire/frame/v3 v3.0.3
+	github.com/pitabwire/frame/v3 v3.0.4
 	github.com/pitabwire/util v0.9.1
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/otel/trace v1.47.0
