@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/invoker"
 	openapiIndex "github.com/antinvestor/service-thesa/pkg/openapi"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // --- test helpers ---

@@ -35,10 +35,10 @@ type AnalyticsConfig struct {
 	Enabled     bool   `yaml:"enabled"`
 	BackendType string `yaml:"backend_type"` // "prometheus" (default), "openobserve", or "uptrace"
 	BackendURL  string `yaml:"backend_url"`  // Prometheus API base, used as-is; the driver appends /api/v1/query[_range] (e.g. "http://mimir:9090" or "https://api.uptrace.dev/api/prometheus/<project_id>")
-	Org         string `yaml:"org"`           // OpenObserve organization (default: "default")
-	Username    string `yaml:"username"`      // OpenObserve basic-auth username
-	Password    string `yaml:"password"`      // OpenObserve basic-auth password
-	Token       string `yaml:"token"`         // Uptrace project token (bearer auth)
+	Org         string `yaml:"org"`          // OpenObserve organization (default: "default")
+	Username    string `yaml:"username"`     // OpenObserve basic-auth username
+	Password    string `yaml:"password"`     // OpenObserve basic-auth password
+	Token       string `yaml:"token"`        // Uptrace project token (bearer auth)
 
 	// CacheTTL controls the analytics response cache. Identical queries within
 	// the TTL are served from memory instead of hitting the backend (Uptrace

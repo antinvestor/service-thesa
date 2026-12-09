@@ -3,8 +3,8 @@ package transport
 import (
 	"net/http"
 
-	"github.com/antinvestor/service-thesa/pkg/search"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/search"
 )
 
 func handleSearch(provider *search.SearchProvider) http.HandlerFunc {

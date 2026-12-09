@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/antinvestor/service-thesa/pkg/openapi"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/openapi"
 )
 
 // VError describes a single validation error in a definition.

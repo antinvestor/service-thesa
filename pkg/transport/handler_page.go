@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/antinvestor/service-thesa/pkg/metadata"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/metadata"
 )
 
 func handleGetPage(pages *metadata.PageProvider) http.HandlerFunc {
