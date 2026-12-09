@@ -6,9 +6,9 @@ import (
 
 	"github.com/pitabwire/util"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/invoker"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // MenuProvider builds a NavigationTree from definitions filtered by capabilities.

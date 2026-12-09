@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/command"
 	"github.com/antinvestor/service-thesa/pkg/definition"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // handleAction looks up an action definition by ID and routes execution to

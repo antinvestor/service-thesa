@@ -3,8 +3,8 @@ package transport
 import (
 	"net/http"
 
-	"github.com/antinvestor/service-thesa/pkg/metadata"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/metadata"
 )
 
 func handleNavigation(menu *metadata.MenuProvider) http.HandlerFunc {

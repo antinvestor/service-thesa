@@ -10,12 +10,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/command"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/invoker"
 	"github.com/antinvestor/service-thesa/pkg/metadata"
 	"github.com/antinvestor/service-thesa/pkg/search"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // --- Test helpers ---

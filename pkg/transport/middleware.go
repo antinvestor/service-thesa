@@ -10,8 +10,8 @@ import (
 	"github.com/pitabwire/frame/v3/security"
 	"github.com/pitabwire/util"
 
-	"github.com/antinvestor/service-thesa/pkg/config"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/config"
 )
 
 // Context keys for middleware-injected values.

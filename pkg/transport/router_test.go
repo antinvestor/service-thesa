@@ -11,8 +11,8 @@ import (
 
 	"github.com/pitabwire/frame/v3/security"
 
-	"github.com/antinvestor/service-thesa/pkg/config"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/config"
 )
 
 // testAuthContext places Frame-style AuthenticationClaims into the context for unit tests.

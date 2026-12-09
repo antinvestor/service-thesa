@@ -3,8 +3,8 @@ package definition
 import (
 	"testing"
 
-	"github.com/antinvestor/service-thesa/pkg/openapi"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/openapi"
 )
 
 func validDomain() model.DomainDefinition {

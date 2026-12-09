@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/antinvestor/service-thesa/pkg/command"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/command"
 )
 
 func handleCommand(executor *command.CommandExecutor) http.HandlerFunc {

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/invoker"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // PageProvider resolves PageDefinitions into PageDescriptors and fetches

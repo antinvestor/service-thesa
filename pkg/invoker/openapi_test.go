@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/config"
 	"github.com/antinvestor/service-thesa/pkg/openapi"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // testSpec is a minimal valid OpenAPI 3.0 spec for testing.

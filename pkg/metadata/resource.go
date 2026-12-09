@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/invoker"
 	"github.com/antinvestor/service-thesa/pkg/openapi"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // resourceIndex maps a resource type to its list page and detail operation.

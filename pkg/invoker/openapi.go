@@ -15,9 +15,9 @@ import (
 
 	"github.com/pitabwire/util"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/config"
 	"github.com/antinvestor/service-thesa/pkg/openapi"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // serviceClient holds the HTTP client and retry config for a single backend
