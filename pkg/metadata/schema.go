@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/definition"
 )
 
 // SchemaProvider derives schemas from form and page definitions. The schema ID

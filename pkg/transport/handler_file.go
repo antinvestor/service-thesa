@@ -4,8 +4,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/antinvestor/service-thesa/pkg/config"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/config"
 )
 
 // handleUpload proxies multipart file uploads to the files backend service.

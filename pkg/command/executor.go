@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/invoker"
 	openapiIndex "github.com/antinvestor/service-thesa/pkg/openapi"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // CommandExecutor implements the command execution pipeline.

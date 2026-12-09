@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/invoker"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // LookupProvider resolves LookupDefinitions to option lists with caching.

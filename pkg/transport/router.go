@@ -3,13 +3,13 @@ package transport
 import (
 	"net/http"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/analytics"
 	"github.com/antinvestor/service-thesa/pkg/command"
 	"github.com/antinvestor/service-thesa/pkg/config"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/metadata"
 	"github.com/antinvestor/service-thesa/pkg/search"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // Dependencies holds all injected dependencies for the HTTP transport layer.

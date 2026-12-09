@@ -16,9 +16,9 @@ import (
 	"github.com/pitabwire/frame/v3/security/authorizer"
 	"github.com/stretchr/testify/suite"
 
+	"github.com/antinvestor/service-thesa/model"
 	thesaconfig "github.com/antinvestor/service-thesa/pkg/config"
 	thesadefinition "github.com/antinvestor/service-thesa/pkg/definition"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // serviceTenancyOPL defines the OPL namespace for the partition service.

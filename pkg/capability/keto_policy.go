@@ -7,8 +7,8 @@ import (
 	"github.com/pitabwire/frame/v3/security"
 	"github.com/pitabwire/util"
 
-	"github.com/antinvestor/service-thesa/pkg/config"
 	"github.com/antinvestor/service-thesa/model"
+	"github.com/antinvestor/service-thesa/pkg/config"
 )
 
 // maxBatchSize is Keto's BatchCheck limit per call (its default

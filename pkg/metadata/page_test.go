@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/definition"
 	"github.com/antinvestor/service-thesa/pkg/invoker"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 func testPageDefinitions() []model.DomainDefinition {

@@ -3,9 +3,9 @@ package transport
 import (
 	"net/http"
 
+	"github.com/antinvestor/service-thesa/model"
 	"github.com/antinvestor/service-thesa/pkg/metadata"
 	"github.com/antinvestor/service-thesa/pkg/search"
-	"github.com/antinvestor/service-thesa/model"
 )
 
 // handleGetResource returns a paginated list of resources for the given type.
