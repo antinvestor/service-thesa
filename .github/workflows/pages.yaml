@@ -1,0 +1,33 @@
+name: Deploy Thesa web
+# Cloudflare Pages project "thesa" (thesa.pages.dev) with the custom domain
+# thesa.stawi.org. The OAuth client c2f4j7au6s7f91uqnomg already allows
+# https://thesa.stawi.org/auth/callback.
+#
+# Requires repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID,
+# and the Pages project to exist with the custom domain attached.
+on:
+  push:
+    branches: [main]
+    paths: ['ui/**', 'Makefile', '.github/workflows/pages.yaml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Build the production web app
+        run: make ui-build-prod
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ui/build/web --project-name=thesa --branch=main
