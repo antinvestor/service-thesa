@@ -93,10 +93,10 @@ packages:
     dependency: "direct main"
     description:
       name: antinvestor_api_payment
-      sha256: "509d5fef25da5e8e724f9d6f61ec53db6510a7cc8a34a2dd9c87852cdfde9227"
+      sha256: "1eb906bf1a7da00de0f69368bff8780e13214cdcc29febdbee698cd095d077fd"
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.0"
+    version: "2.1.0"
   antinvestor_api_profile:
     dependency: "direct main"
     description:
@@ -221,10 +221,10 @@ packages:
     dependency: "direct main"
     description:
       name: antinvestor_ui_payment
-      sha256: d9298723e38107af6b827689203ee060f027476c5603a3767b343b1da2592571
+      sha256: aba5ae1757d6544a55fe2c5d163fd445095727a6e2c611bd2415d3db2ed3548b
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.0"
+    version: "0.5.0"
   antinvestor_ui_profile:
     dependency: "direct main"
     description:

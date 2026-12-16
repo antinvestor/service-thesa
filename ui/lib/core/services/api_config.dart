@@ -35,6 +35,11 @@ class ApiConfig {
   ///
   /// Also exposed publicly as [apiBaseUrl] for callers (e.g. the auth
   /// runtime config) that need the shared origin directly.
+  /// Checkout Connect endpoint (CHECKOUT_URL), defaulting beside the API.
+  static const String _checkoutExplicit = String.fromEnvironment('CHECKOUT_URL');
+  static String get checkoutBaseUrl =>
+      _checkoutExplicit.isNotEmpty ? _checkoutExplicit : '$_apiBaseUrl/checkout';
+
   static const String _apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: 'https://api.stawi.org',
