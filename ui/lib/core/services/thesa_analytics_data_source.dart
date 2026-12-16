@@ -4,8 +4,6 @@ import 'package:antinvestor_ui_audit/antinvestor_ui_audit.dart'
     show auditAnalyticsSpec;
 import 'package:antinvestor_ui_files/antinvestor_ui_files.dart'
     show filesAnalyticsSpec;
-import 'package:antinvestor_ui_fort/antinvestor_ui_fort.dart'
-    show fortAnalyticsSpec;
 import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart'
     show notificationAnalyticsSpec;
 import 'package:antinvestor_ui_profile/antinvestor_ui_profile.dart'
@@ -50,7 +48,6 @@ AnalyticsTransport runtimeAnalyticsTransport(
 /// Every service's exported analytics spec, registered so KPI scalar
 /// queries resolve for the embedded service overview pages.
 final registeredAnalyticsSpecs = <ServiceAnalyticsSpec>[
-  fortAnalyticsSpec,
   notificationAnalyticsSpec,
   filesAnalyticsSpec,
   auditAnalyticsSpec,

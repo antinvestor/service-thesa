@@ -21,6 +21,11 @@
 ///   --dart-define=NOTIFICATION_URL=https://notify.internal.io
 /// ```
 class ApiConfig {
+  /// Origins the admin may return to (ADMIN_RETURN_ORIGINS, comma separated).
+  static List<String> get adminReturnOrigins => const String.fromEnvironment(
+    'ADMIN_RETURN_ORIGINS',
+  ).split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+
   const ApiConfig._();
 
   // ── Shared base URL ─────────────────────────────────────────────────────
@@ -30,6 +35,11 @@ class ApiConfig {
   ///
   /// Also exposed publicly as [apiBaseUrl] for callers (e.g. the auth
   /// runtime config) that need the shared origin directly.
+  /// Checkout Connect endpoint (CHECKOUT_URL), defaulting beside the API.
+  static const String _checkoutExplicit = String.fromEnvironment('CHECKOUT_URL');
+  static String get checkoutBaseUrl =>
+      _checkoutExplicit.isNotEmpty ? _checkoutExplicit : '$_apiBaseUrl/checkout';
+
   static const String _apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: 'https://api.stawi.org',
@@ -104,9 +114,6 @@ class ApiConfig {
       ? _trustageExplicit
       : '$_apiBaseUrl/trustage';
 
-  static const String _fortExplicit = String.fromEnvironment('FORT_URL');
-  static String get fortBaseUrl =>
-      _fortExplicit.isNotEmpty ? _fortExplicit : '$_apiBaseUrl/fort';
 
   static const String _thesaExplicit = String.fromEnvironment('THESA_URL');
 
@@ -131,7 +138,6 @@ class ApiConfig {
     'files': filesBaseUrl,
     'audit': auditBaseUrl,
     'trustage': trustageBaseUrl,
-    'fort': fortBaseUrl,
     'thesa': thesaBaseUrl,
   };
 

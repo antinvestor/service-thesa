@@ -10,6 +10,8 @@ UI_DIR       := ui
 # client), so only the production build overrides them.
 OAUTH2_CLIENT_ID_PROD ?= c2f4j7au6s7f91uqnomg
 OAUTH2_ISSUER_URL_PROD ?= https://oauth2.stawi.org
+# Origins the admin may return to after a popup/embed session.
+ADMIN_RETURN_ORIGINS_PROD ?= https://stawicv.com
 
 # Bootstrap: download shared Makefile.common if missing or stale.
 # Older cached copies lack Flutter auto-install support, which breaks parity
@@ -28,5 +30,6 @@ ui-build-prod: ui-generate ## Build Flutter web (production -- prod OAuth2 value
 		--base-href="/" \
 		--tree-shake-icons \
 		--dart-define=OAUTH2_CLIENT_ID=$(OAUTH2_CLIENT_ID_PROD) \
-		--dart-define=OAUTH2_ISSUER_URL=$(OAUTH2_ISSUER_URL_PROD)
+		--dart-define=OAUTH2_ISSUER_URL=$(OAUTH2_ISSUER_URL_PROD) \
+		--dart-define=ADMIN_RETURN_ORIGINS=$(ADMIN_RETURN_ORIGINS_PROD)
 	@echo "Production build: $(UI_DIR)/build/web/"

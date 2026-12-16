@@ -18,7 +18,7 @@ import 'package:antinvestor_api_payment/antinvestor_api_payment.dart'
         LedgerServiceClient,
         BillingServiceClient;
 import 'package:antinvestor_api_profile/antinvestor_api_profile.dart'
-    hide DeviceClient, newDeviceClient, Struct, STATE, STATUS;
+    hide Struct, STATE, STATUS;
 import 'package:antinvestor_api_settings/antinvestor_api_settings.dart';
 import 'package:antinvestor_api_tenancy/antinvestor_api_tenancy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -93,22 +93,23 @@ final profileServiceClientProvider = FutureProvider<ProfileServiceClient>((
 
 // ─── Device Client ──────────────────────────────────────────────────────────
 
-final deviceClientProvider = FutureProvider<DeviceClient>((ref) async {
+final deviceClientProvider = FutureProvider<DeviceServiceClient>((ref) async {
   final tenantInterceptors = ref.watch(tenantInterceptorProvider);
   final runtime = ref.watch(authRuntimeProvider);
 
-  return newDeviceClient(
-    createTransport: createRuntimeTransportFactory(runtime),
-    endpoint: ApiConfig.deviceBaseUrl,
-    additionalInterceptors: tenantInterceptors,
+  // api_device 2.0 exposes the generated client, not a newDeviceClient helper.
+  return DeviceServiceClient(
+    createRuntimeTransportFactory(runtime)(
+      Uri.parse(ApiConfig.deviceBaseUrl),
+      tenantInterceptors,
+    ),
   );
 });
 
 final deviceServiceClientProvider = FutureProvider<DeviceServiceClient>((
   ref,
 ) async {
-  final client = await ref.watch(deviceClientProvider.future);
-  return client.stub;
+  return ref.watch(deviceClientProvider.future);
 });
 
 // ─── Notification Client ────────────────────────────────────────────────────

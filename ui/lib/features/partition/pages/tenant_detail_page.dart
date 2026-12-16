@@ -371,7 +371,7 @@ class _EditTenantResult {
       }
     }
     if (fields.isEmpty) return null;
-    return Struct(fields: fields);
+    return Struct(fields: fields.entries);
   }
 }
 

@@ -7,8 +7,6 @@ import 'package:antinvestor_ui_device/antinvestor_ui_device.dart'
     show DeviceRouteModule;
 import 'package:antinvestor_ui_files/antinvestor_ui_files.dart'
     show FilesRouteModule;
-import 'package:antinvestor_ui_fort/antinvestor_ui_fort.dart'
-    show FortRouteModule;
 import 'package:antinvestor_ui_geolocation/antinvestor_ui_geolocation.dart'
     show GeolocationRouteModule;
 import 'package:antinvestor_ui_ledger/antinvestor_ui_ledger.dart'
@@ -143,7 +141,6 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/'}) {
             BillingRouteModule(),
             DeviceRouteModule(),
             FilesRouteModule(),
-            FortRouteModule(),
             GeolocationRouteModule(),
             LedgerRouteModule(),
             NotificationRouteModule(),
