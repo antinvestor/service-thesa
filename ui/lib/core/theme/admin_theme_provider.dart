@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/partition/data/partition_repository.dart';
 import '../services/api_config.dart';
+import 'entry_source_origin.dart';
 import '../services/tenant_context.dart';
 
 /// House brand while a partition's own branding loads (or is absent).
@@ -49,9 +50,16 @@ final thesaThemeModeProvider = Provider<ThemeMode>((ref) => ThemeMode.system);
 /// `ADMIN_RETURN_ORIGINS` (comma separated) is the allowlist; a product not on
 /// it cannot be returned to, so the admin never becomes an open redirect.
 final thesaEntryProvider = Provider<AdminEntryContext>((ref) {
+  // The product that opened us is the referrer of the first navigation:
+  // no per-site allowlist to maintain. ADMIN_RETURN_ORIGINS stays as an
+  // optional extra (a return to a site the browser does not refer).
+  final source = entrySourceOrigin();
   return AdminEntryContext.fromUri(
     Uri.base,
-    allowedReturnOrigins: ApiConfig.adminReturnOrigins,
+    allowedReturnOrigins: [
+      if (source.isNotEmpty) source,
+      ...ApiConfig.adminReturnOrigins,
+    ],
     sourceLabel: 'Thesa',
   );
 });
