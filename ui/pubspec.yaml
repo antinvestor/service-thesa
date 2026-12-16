@@ -41,21 +41,21 @@ dependencies:
   google_fonts: ^8.0.2
   fl_chart: ^1.2.0
   intl: ^0.20.2
-  connectrpc: ^1.0.0
-  antinvestor_api_audit: ^0.1.0
-  antinvestor_api_common: ^1.53.1
-  antinvestor_api_tenancy: ^1.54.0
+  connectrpc: ^2.0.0
+  antinvestor_api_audit: ^0.2.0
+  antinvestor_api_common: ^2.0.0
+  antinvestor_api_tenancy: ^3.2.1
   fixnum: ^1.1.0
-  protobuf: ^4.0.0
-  antinvestor_api_profile: ^1.52.0
-  antinvestor_api_device: ^1.53.0
-  antinvestor_api_geolocation: ^0.1.0
-  antinvestor_api_files: ^1.54.0
-  antinvestor_api_notification: ^1.51.0
-  antinvestor_api_billing: ^0.1.0
-  antinvestor_api_payment: ^1.53.0
-  antinvestor_api_ledger: ^1.53.0
-  antinvestor_api_settings: ^1.53.0
+  protobuf: ^6.1.0
+  antinvestor_api_profile: ^2.1.0
+  antinvestor_api_device: ^2.0.0
+  antinvestor_api_geolocation: ^2.0.0
+  antinvestor_api_files: ^2.0.0
+  antinvestor_api_notification: ^2.0.0
+  antinvestor_api_billing: ^0.2.0
+  antinvestor_api_payment: ^2.0.0
+  antinvestor_api_ledger: ^2.0.0
+  antinvestor_api_settings: ^2.0.0
   # Used directly only by lib/core/auth/migration.dart to wipe stale
   # legacy tokens on first launch after the auth-runtime migration.
   # antinvestor_auth_runtime also depends on it transitively; version
@@ -70,7 +70,7 @@ dependencies:
   printing: ^5.14.2
   shared_preferences: ^2.3.2
 
-  antinvestor_auth_runtime: ^0.4.1
+  antinvestor_auth_runtime: ^0.4.2
   # Used directly by lib/core/config/webview_title_bar_io.dart so the
   # Linux/Windows OAuth webview's secondary engine renders its title bar
   # instead of booting the full app (flutter_web_auth_2 opens the auth
@@ -86,20 +86,19 @@ dependencies:
   http: ^1.6.0
 
   # ── Antinvestor UI Libraries (published on pub.dev) ───────────────────────
-  antinvestor_ui_core: ^0.5.1
-  antinvestor_ui_profile: ^0.2.5
-  antinvestor_ui_device: ^0.3.0
-  antinvestor_ui_settings: ^0.3.0
-  antinvestor_ui_geolocation: ^0.2.3
-  antinvestor_ui_payment: ^0.2.1
-  antinvestor_ui_ledger: ^0.3.0
-  antinvestor_ui_billing: ^0.2.1
-  antinvestor_ui_notification: ^0.3.4
-  antinvestor_ui_files: ^0.3.1
-  antinvestor_ui_tenancy: ^0.3.1
-  antinvestor_ui_audit: ^0.3.2
-  antinvestor_ui_trustage: ^0.1.1
-  antinvestor_ui_fort: ^0.1.1
+  antinvestor_ui_core: ^0.9.0
+  antinvestor_ui_profile: ^0.5.0
+  antinvestor_ui_device: ^0.5.0
+  antinvestor_ui_settings: ^0.5.1
+  antinvestor_ui_geolocation: ^0.4.0
+  antinvestor_ui_payment: ^0.4.0
+  antinvestor_ui_ledger: ^0.4.0
+  antinvestor_ui_billing: ^0.3.0
+  antinvestor_ui_notification: ^0.6.0
+  antinvestor_ui_files: ^0.4.1
+  antinvestor_ui_tenancy: ^0.7.0
+  antinvestor_ui_audit: ^0.5.0
+  antinvestor_ui_trustage: ^0.3.1
 
 dev_dependencies:
   flutter_test:
@@ -156,3 +155,4 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 dependency_overrides:
+  antinvestor_ui_core: 0.9.0

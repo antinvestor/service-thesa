@@ -104,9 +104,6 @@ class ApiConfig {
       ? _trustageExplicit
       : '$_apiBaseUrl/trustage';
 
-  static const String _fortExplicit = String.fromEnvironment('FORT_URL');
-  static String get fortBaseUrl =>
-      _fortExplicit.isNotEmpty ? _fortExplicit : '$_apiBaseUrl/fort';
 
   static const String _thesaExplicit = String.fromEnvironment('THESA_URL');
 
@@ -131,7 +128,6 @@ class ApiConfig {
     'files': filesBaseUrl,
     'audit': auditBaseUrl,
     'trustage': trustageBaseUrl,
-    'fort': fortBaseUrl,
     'thesa': thesaBaseUrl,
   };
 

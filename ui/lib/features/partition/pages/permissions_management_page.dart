@@ -208,7 +208,7 @@ List<ServiceNamespaceObject> _filterNamespacesByRoles(
         ServiceNamespaceObject(
           namespace: ns.namespace,
           permissions: allowedPerms,
-          roleBindings: ns.roleBindings,
+          roleBindings: ns.roleBindings.entries,
           registeredAt: ns.hasRegisteredAt() ? ns.registeredAt : null,
         ),
       );

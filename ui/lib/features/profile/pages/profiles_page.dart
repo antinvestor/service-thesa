@@ -173,7 +173,7 @@ class ProfilesPage extends ConsumerWidget {
       final name = values['name'] ?? '';
       Struct? properties;
       if (name.isNotEmpty) {
-        properties = Struct(fields: {'name': Value(stringValue: name)});
+        properties = Struct(fields: {'name': Value(stringValue: name)}.entries);
       }
       final repo = await ref.read(profileRepositoryProvider.future);
       await repo.create(

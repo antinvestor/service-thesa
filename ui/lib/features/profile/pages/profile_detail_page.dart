@@ -114,7 +114,7 @@ class _ProfileDetailContent extends ConsumerWidget {
       final name = values['name'] ?? '';
       Struct? properties;
       if (name.isNotEmpty) {
-        properties = Struct(fields: {'name': Value(stringValue: name)});
+        properties = Struct(fields: {'name': Value(stringValue: name)}.entries);
       }
       await repo.update(id: profileId, state: state, properties: properties);
       ref.invalidate(profileDetailProvider(profileId));
