@@ -21,6 +21,11 @@
 ///   --dart-define=NOTIFICATION_URL=https://notify.internal.io
 /// ```
 class ApiConfig {
+  /// Origins the admin may return to (ADMIN_RETURN_ORIGINS, comma separated).
+  static List<String> get adminReturnOrigins => const String.fromEnvironment(
+    'ADMIN_RETURN_ORIGINS',
+  ).split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+
   const ApiConfig._();
 
   // ── Shared base URL ─────────────────────────────────────────────────────

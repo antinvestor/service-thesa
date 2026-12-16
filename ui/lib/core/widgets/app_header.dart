@@ -1,4 +1,5 @@
 import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart';
+import 'package:antinvestor_ui_core/antinvestor_ui_core.dart' show AdminReturnButton;
 import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart'
     show NotificationBadge;
 import 'package:flutter/material.dart';
@@ -52,6 +53,9 @@ class AppHeader extends ConsumerWidget implements PreferredSizeWidget {
             ),
             const SizedBox(width: 8),
           ],
+          // Back to the product that opened the admin (hidden without a
+          // validated return target).
+          const AdminReturnButton(),
           // Global search bar — drives server-side search for the active page
           Expanded(
             child: ConstrainedBox(
