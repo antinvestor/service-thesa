@@ -19,6 +19,7 @@
 import 'dart:convert';
 
 import 'package:antinvestor_api_common/antinvestor_api_common.dart' show Struct, Value;
+import 'package:antinvestor_api_notification/antinvestor_api_notification.dart';
 import 'package:antinvestor_api_ledger/antinvestor_api_ledger.dart';
 import 'package:antinvestor_api_ledger/src/common/v1/common.pb.dart' as ledger_common;
 import 'package:antinvestor_api_payment/src/checkout/v1/checkout.connect.client.dart';
@@ -36,7 +37,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/networking/runtime_transport.dart';
 import '../../../core/services/api_config.dart';
-import '../../../core/services/connect_client.dart';
+import '../../../core/services/connect_client.dart'
+    hide notificationServiceClientProvider;
 import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart';
 import '../../../core/services/tenant_context.dart';
 import '../packs/partition_defaults_step.dart';
@@ -55,6 +57,12 @@ class PartitionConfigPage extends ConsumerStatefulWidget {
 class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
   static final List<PartitionInputField> _fields = [
     ...partitionInputFields,
+    for (final setting in whatsappChannel.settings)
+      PartitionInputField(
+        key: setting.key,
+        label: '${whatsappChannel.label}: ${setting.label}',
+        secret: setting.secret,
+      ),
     for (final credential in paysafeProvider.credentials)
       PartitionInputField(
         key: credential.key,
@@ -96,6 +104,7 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
     final settingsCli = ref.watch(settingsServiceClientProvider).value;
     final tenancyCli = ref.watch(tenancyServiceClientProvider).value;
     final ledgerCli = ref.watch(ledgerServiceClientProvider).value;
+    final notificationCli = ref.watch(notificationServiceClientProvider);
 
     if (tenant == null || settingsCli == null || tenancyCli == null || ledgerCli == null) {
       return const Center(child: CircularProgressIndicator());
@@ -148,19 +157,26 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
                 ledger: _LedgerSink(ledgerCli),
                 currencies: const ['USD'],
               ),
-              NotificationChannelStep(
-                // Template administration stays in the notification module; this
-                // pack configures the channel's credentials and inbound route.
-                channel: NotificationChannel(
-                  id: emailChannel.id,
-                  label: emailChannel.label,
-                  settings: emailChannel.settings,
-                  inbound: emailChannel.inbound,
+              for (final channel in [emailChannel, whatsappChannel])
+                NotificationChannelStep(
+                  channel: NotificationChannel(
+                    id: channel.id,
+                    label: channel.label,
+                    settings: channel.settings,
+                    inbound: channel.inbound,
+                    templateKeys: channel.templateKeys,
+                  ),
+                  settings: notificationSettings,
+                  templates: _NotificationTemplates(
+                    client: notificationCli,
+                    save: (name, variants) async {
+                      await ref
+                          .read(templateNotifierProvider.notifier)
+                          .save(name: name, variants: variants);
+                    },
+                  ),
+                  probe: _NotificationProbe(notificationCli),
                 ),
-                settings: notificationSettings,
-                templates: _UnavailableTemplates(),
-                probe: _UnavailableProbe(),
-              ),
               PartitionAccessStep(
                 access: _TenancyAccess(tenancyCli),
                 clients: _NoClients(),
@@ -587,34 +603,139 @@ class _NoClients implements PartitionClientStore {
 // Notification probe/templates that this admin does not own
 // ---------------------------------------------------------------------------
 
-class _UnavailableTemplates implements NotificationTemplateStore {
-  @override
-  Future<Set<String>> present(PartitionConfigContext context, List<String> languages) async => const {};
+/// The partition's notification templates through the notification service.
+///
+/// A template is a name plus one variant per language. Saving goes through the
+/// ui library's notifier so the struct encoding matches what the notification
+/// screens read.
+class _NotificationTemplates implements NotificationTemplateStore {
+  _NotificationTemplates({required this.client, required this.save});
 
-  @override
-  Future<void> clone(PartitionConfigContext context, String key, String language) async {
-    throw UnsupportedError('Templates are managed in the notification module');
+  final NotificationServiceClient client;
+  final Future<void> Function(String name, List<TemplateData> variants) save;
+
+  Future<List<Template>> _search() async {
+    final out = <Template>[];
+    await for (final page in client.templateSearch(TemplateSearchRequest())) {
+      out.addAll(page.data);
+    }
+    return out;
+  }
+
+  static Template? _named(List<Template> templates, String name) {
+    for (final template in templates) {
+      if (template.name == name) return template;
+    }
+    return null;
   }
 
   @override
-  Future<String> render(PartitionConfigContext context, String key, String language) async {
-    throw UnsupportedError('Templates are managed in the notification module');
+  Future<Set<String>> present(
+    PartitionConfigContext context,
+    List<String> languages,
+  ) async {
+    final out = <String>{};
+    for (final template in await _search()) {
+      for (final variant in decodeTemplateVariants(template)) {
+        out.add('${template.name}:${variant.language.code}');
+      }
+    }
+    return out;
+  }
+
+  @override
+  Future<void> clone(
+    PartitionConfigContext context,
+    String key,
+    String language,
+  ) async {
+    final template = _named(await _search(), key);
+    if (template == null) {
+      throw StateError('No base template named $key');
+    }
+    final variants = [
+      for (final variant in decodeTemplateVariants(template))
+        if (variant.language.code == language) variant,
+    ];
+    if (variants.isEmpty) {
+      throw StateError('Template $key has no $language variant');
+    }
+    await save(key, variants);
+  }
+
+  @override
+  Future<String> render(
+    PartitionConfigContext context,
+    String key,
+    String language,
+  ) async {
+    final template = _named(await _search(), key);
+    if (template == null) throw StateError('No template named $key');
+    TemplateData? variant;
+    for (final candidate in decodeTemplateVariants(template)) {
+      if (candidate.language.code == language) variant = candidate;
+    }
+    if (variant == null) {
+      throw StateError('Template $key has no $language variant');
+    }
+    // There is no render RPC: substitute the variable shapes with samples.
+    return variant.detail.replaceAllMapped(RegExp(r'{{\s*([\w.]+)\s*}}'), (
+      match,
+    ) {
+      final name = match.group(1)!.toLowerCase();
+      if (name.contains('code') || name.contains('otp')) return '123456';
+      if (name.contains('amount')) return '10.00';
+      if (name.contains('name')) return 'Amina';
+      return 'sample';
+    });
   }
 }
 
-class _UnavailableProbe implements NotificationChannelProbe {
-  @override
-  Future<bool> testConnection(PartitionConfigContext context, String channelId) async => false;
+/// What the notification API can prove about a channel.
+class _NotificationProbe implements NotificationChannelProbe {
+  _NotificationProbe(this.client);
+
+  final NotificationServiceClient client;
 
   @override
-  Future<bool> sendTest(PartitionConfigContext context, String channelId, String destination) async =>
-      false;
+  Future<bool> testConnection(
+    PartitionConfigContext context,
+    String channelId,
+  ) async {
+    try {
+      // No connection-test RPC: a template listing proves the client, the
+      // partition scope and that the service answers.
+      await client.templateSearch(TemplateSearchRequest()).first;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   @override
-  Future<bool> inboundRegistered(PartitionConfigContext context, String channelId) async => false;
+  Future<bool> sendTest(
+    PartitionConfigContext context,
+    String channelId,
+    String destination,
+  ) => throw UnsupportedError(
+    'A test send needs a template and its variables: send one from the notification module',
+  );
 
   @override
-  Future<bool> postInbound(PartitionConfigContext context, String channelId) async => false;
+  Future<bool> inboundRegistered(
+    PartitionConfigContext context,
+    String channelId,
+  ) => throw UnsupportedError(
+    'Inbound routes are managed by the notification module',
+  );
+
+  @override
+  Future<bool> postInbound(
+    PartitionConfigContext context,
+    String channelId,
+  ) => throw UnsupportedError(
+    'Inbound messages are signed with the channel secret, which stays server-side',
+  );
 }
 
 // ---------------------------------------------------------------------------
