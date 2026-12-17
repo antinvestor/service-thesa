@@ -39,13 +39,43 @@ import '../../../core/services/connect_client.dart';
 import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart';
 import '../../../core/services/tenant_context.dart';
 import '../packs/partition_defaults_step.dart';
+import '../packs/partition_input_values.dart';
 
 /// Configures one partition's admin integrations with the reusable wizard.
-class PartitionConfigPage extends ConsumerWidget {
+class PartitionConfigPage extends ConsumerStatefulWidget {
   const PartitionConfigPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PartitionConfigPage> createState() =>
+      _PartitionConfigPageState();
+}
+
+class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
+  final Map<String, TextEditingController> _controllers = {
+    for (final field in partitionInputFields) field.key: TextEditingController(),
+  };
+
+  @override
+  void dispose() {
+    for (final controller in _controllers.values) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  Map<String, String> get _raw => {
+    for (final entry in _controllers.entries) entry.key: entry.value.text,
+  };
+
+  void _clear() {
+    for (final controller in _controllers.values) {
+      controller.clear();
+    }
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final tenant = ref.watch(jwtTenantContextProvider).value;
     final settingsCli = ref.watch(settingsServiceClientProvider).value;
     final tenancyCli = ref.watch(tenancyServiceClientProvider).value;
@@ -71,37 +101,129 @@ class PartitionConfigPage extends ConsumerWidget {
       operatorId: tenant.profileId,
     );
 
-    return PartitionConfigWizard(
-      context: context0,
-      breadcrumbs: const ['Admin', 'Configure partition'],
-      title: 'Configure partition',
-      steps: [
-        PaymentOptionsStep(
-          methods: _CheckoutMethods(checkout),
-          store: paymentSettings,
-          ledger: _LedgerSink(ledgerCli),
-          currencies: const ['USD'],
+    return Column(
+      children: [
+        _PartitionInputCard(
+          controllers: _controllers,
+          onChanged: () => setState(() {}),
+          onClear: _clear,
         ),
-        NotificationChannelStep(
-          // Template administration stays in the notification module; this
-          // pack configures the channel's credentials and inbound route.
-          channel: NotificationChannel(
-            id: emailChannel.id,
-            label: emailChannel.label,
-            settings: emailChannel.settings,
-            inbound: emailChannel.inbound,
+        Expanded(
+          child: PartitionConfigWizard(
+            context: context0,
+            input: buildPartitionInput(_raw),
+            breadcrumbs: const ['Admin', 'Configure partition'],
+            title: 'Configure partition',
+            steps: [
+              PaymentOptionsStep(
+                methods: _CheckoutMethods(checkout),
+                store: paymentSettings,
+                ledger: _LedgerSink(ledgerCli),
+                currencies: const ['USD'],
+              ),
+              NotificationChannelStep(
+                // Template administration stays in the notification module; this
+                // pack configures the channel's credentials and inbound route.
+                channel: NotificationChannel(
+                  id: emailChannel.id,
+                  label: emailChannel.label,
+                  settings: emailChannel.settings,
+                  inbound: emailChannel.inbound,
+                ),
+                settings: notificationSettings,
+                templates: _UnavailableTemplates(),
+                probe: _UnavailableProbe(),
+              ),
+              PartitionAccessStep(
+                access: _TenancyAccess(tenancyCli),
+                clients: _NoClients(),
+                requiredClients: const {},
+              ),
+              PartitionDefaultsStep(store: _TenancyDefaults(tenancyCli)),
+            ],
           ),
-          settings: notificationSettings,
-          templates: _UnavailableTemplates(),
-          probe: _UnavailableProbe(),
         ),
-        PartitionAccessStep(
-          access: _TenancyAccess(tenancyCli),
-          clients: _NoClients(),
-          requiredClients: const {},
-        ),
-        PartitionDefaultsStep(store: _TenancyDefaults(tenancyCli)),
       ],
+    );
+  }
+}
+
+/// Operator-entered values for the composed packs, grouped by where they are
+/// written. Everything is optional: blank fields keep the stored value.
+class _PartitionInputCard extends StatelessWidget {
+  const _PartitionInputCard({
+    required this.controllers,
+    required this.onChanged,
+    required this.onClear,
+  });
+
+  final Map<String, TextEditingController> controllers;
+  final VoidCallback onChanged;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Values to apply',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: onClear,
+                  icon: const Icon(Icons.clear, size: 18),
+                  label: const Text('Clear'),
+                ),
+              ],
+            ),
+            Text(
+              'Fill in what a pack should create or repair. Blank fields keep '
+              'the stored value; secrets are never shown.',
+              style: theme.textTheme.bodySmall,
+            ),
+            for (final group in const [
+              (PartitionInputTarget.setting, 'Notification channel settings'),
+              (PartitionInputTarget.property, 'Partition properties'),
+            ]) ...[
+              const SizedBox(height: 12),
+              Text(group.$2, style: theme.textTheme.labelLarge),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final field in partitionInputFields)
+                    if (field.target == group.$1)
+                      SizedBox(
+                        width: 280,
+                        child: TextField(
+                          controller: controllers[field.key],
+                          obscureText: field.secret,
+                          onChanged: (_) => onChanged(),
+                          decoration: InputDecoration(
+                            labelText: field.label,
+                            hintText: field.hint.isEmpty ? null : field.hint,
+                            border: const OutlineInputBorder(),
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
