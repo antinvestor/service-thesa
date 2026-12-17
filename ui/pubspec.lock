@@ -1453,6 +1453,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.0"
+  stawi_api_deliverability:
+    dependency: transitive
+    description:
+      name: stawi_api_deliverability
+      sha256: b9dab18b7270a6d59ee44c583a43d0c7e4dc6ac05974a968bd1a17f8d81dc4e5
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.1"
+  stawi_ui_fort:
+    dependency: "direct main"
+    description:
+      name: stawi_ui_fort
+      sha256: e6a721c745354209b87160437eedf94340c7ea7785688abef5cbb8bfa8f53a11
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.0"
   stream_channel:
     dependency: transitive
     description:
