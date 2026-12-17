@@ -30,6 +30,7 @@ import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart';
 import 'package:antinvestor_ui_payment/antinvestor_ui_payment.dart';
 import 'package:antinvestor_ui_tenancy/antinvestor_ui_tenancy.dart'
     hide jwtTenantContextProvider, tenancyServiceClientProvider;
+import 'package:connectrpc/connect.dart' show Code, ConnectException;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -40,6 +41,7 @@ import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart';
 import '../../../core/services/tenant_context.dart';
 import '../packs/partition_defaults_step.dart';
 import '../packs/partition_input_values.dart';
+import '../packs/payment_provider_step.dart';
 
 /// Configures one partition's admin integrations with the reusable wizard.
 class PartitionConfigPage extends ConsumerStatefulWidget {
@@ -51,9 +53,23 @@ class PartitionConfigPage extends ConsumerStatefulWidget {
 }
 
 class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
+  static final List<PartitionInputField> _fields = [
+    ...partitionInputFields,
+    for (final credential in paysafeProvider.credentials)
+      PartitionInputField(
+        key: credential.key,
+        label: credential.label,
+        secret: credential.secret,
+        hint: credential.hint,
+        group: 'Payment provider credentials',
+      ),
+  ];
+
   final Map<String, TextEditingController> _controllers = {
-    for (final field in partitionInputFields) field.key: TextEditingController(),
+    for (final field in _fields) field.key: TextEditingController(),
   };
+
+  String? _targetPartitionId;
 
   @override
   void dispose() {
@@ -100,18 +116,29 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
       partitionId: tenant.partitionId,
       operatorId: tenant.profileId,
     );
+    final targetPartitionId = _targetPartitionId ?? tenant.partitionId;
 
     return Column(
       children: [
         _PartitionInputCard(
           controllers: _controllers,
+          fields: _fields,
           onChanged: () => setState(() {}),
           onClear: _clear,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+          child: _WebhookTargetSelector(
+            client: tenancyCli,
+            tenantId: tenant.tenantId,
+            partitionId: targetPartitionId,
+            onChanged: (id) => setState(() => _targetPartitionId = id),
+          ),
         ),
         Expanded(
           child: PartitionConfigWizard(
             context: context0,
-            input: buildPartitionInput(_raw),
+            input: buildPartitionInput(_raw, fields: _fields),
             breadcrumbs: const ['Admin', 'Configure partition'],
             title: 'Configure partition',
             steps: [
@@ -140,6 +167,12 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
                 requiredClients: const {},
               ),
               PartitionDefaultsStep(store: _TenancyDefaults(tenancyCli)),
+              PaymentProviderStep(
+                provider: paysafeProvider,
+                store: _ProviderSettings(settingsCli),
+                targetTenantId: tenant.tenantId,
+                targetPartitionId: targetPartitionId,
+              ),
             ],
           ),
         ),
@@ -153,11 +186,13 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
 class _PartitionInputCard extends StatelessWidget {
   const _PartitionInputCard({
     required this.controllers,
+    required this.fields,
     required this.onChanged,
     required this.onClear,
   });
 
   final Map<String, TextEditingController> controllers;
+  final List<PartitionInputField> fields;
   final VoidCallback onChanged;
   final VoidCallback onClear;
 
@@ -191,19 +226,16 @@ class _PartitionInputCard extends StatelessWidget {
               'the stored value; secrets are never shown.',
               style: theme.textTheme.bodySmall,
             ),
-            for (final group in const [
-              (PartitionInputTarget.setting, 'Notification channel settings'),
-              (PartitionInputTarget.property, 'Partition properties'),
-            ]) ...[
+            for (final group in {for (final field in fields) field.groupLabel}) ...[
               const SizedBox(height: 12),
-              Text(group.$2, style: theme.textTheme.labelLarge),
+              Text(group, style: theme.textTheme.labelLarge),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 12,
                 runSpacing: 12,
                 children: [
-                  for (final field in partitionInputFields)
-                    if (field.target == group.$1)
+                  for (final field in fields)
+                    if (field.groupLabel == group)
                       SizedBox(
                         width: 280,
                         child: TextField(
@@ -583,4 +615,171 @@ class _UnavailableProbe implements NotificationChannelProbe {
 
   @override
   Future<bool> postInbound(PartitionConfigContext context, String channelId) async => false;
+}
+
+// ---------------------------------------------------------------------------
+// Payment provider connections
+// ---------------------------------------------------------------------------
+
+/// Provider connections in service-settings: one entry per tenancy holding
+/// the credentials JSON. Secrets are write-only, so an existing entry counts
+/// as configured without exposing its fields.
+class _ProviderSettings implements ProviderConnectionStore {
+  _ProviderSettings(this._cli);
+
+  final SettingsServiceClient _cli;
+
+  Setting _key(PaymentProvider provider, String connection) => Setting(
+    name: connection,
+    object: provider.integrationName,
+    objectId: provider.integrationId,
+    module: provider.integrationName,
+  );
+
+  @override
+  Future<ProviderConnection> read(
+    PartitionConfigContext context,
+    PaymentProvider provider,
+    String connection,
+  ) async {
+    try {
+      final data = (await _cli.get(
+        GetRequest(key: _key(provider, connection)),
+      )).data;
+      if (data.id.isNotEmpty) {
+        // A secret setting: configured, but its fields are unreadable.
+        return const ProviderConnection(present: true);
+      }
+      final raw = data.value.trim();
+      if (raw.isEmpty) return const ProviderConnection();
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) {
+          return ProviderConnection(
+            present: true,
+            values: {
+              for (final entry in decoded.entries)
+                entry.key.toString(): entry.value.toString(),
+            },
+          );
+        }
+      } catch (_) {
+        // Not JSON: still a configured entry.
+      }
+      return const ProviderConnection(present: true);
+    } on ConnectException catch (e) {
+      if (e.code == Code.notFound) return const ProviderConnection();
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> write(
+    PartitionConfigContext context,
+    PaymentProvider provider,
+    String connection,
+    Map<String, String> values,
+  ) => _cli.set(
+    SetRequest(key: _key(provider, connection), value: jsonEncode(values)),
+  );
+}
+
+/// Chooses the partition a provider's webhooks point at and shows the URL to
+/// register in the provider's portal.
+class _WebhookTargetSelector extends StatefulWidget {
+  const _WebhookTargetSelector({
+    required this.client,
+    required this.tenantId,
+    required this.partitionId,
+    required this.onChanged,
+  });
+
+  final TenancyServiceClient client;
+  final String tenantId;
+  final String partitionId;
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<_WebhookTargetSelector> createState() => _WebhookTargetSelectorState();
+}
+
+class _WebhookTargetSelectorState extends State<_WebhookTargetSelector> {
+  late Future<List<PartitionObject>> _partitions = _load();
+
+  Future<List<PartitionObject>> _load() async {
+    final out = <PartitionObject>[];
+    await for (final page in widget.client.listPartition(
+      ListPartitionRequest(),
+    )) {
+      out.addAll(page.data);
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Webhook target', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              'Payments and notifications from this provider arrive through '
+              'the selected partition. Configure its credentials by opening '
+              'that partition; register the URL below in the provider portal.',
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            FutureBuilder<List<PartitionObject>>(
+              future: _partitions,
+              builder: (context, snapshot) {
+                final partitions = snapshot.data ?? const <PartitionObject>[];
+                final names = {for (final p in partitions) p.id: p.name};
+                final ids = <String>{widget.partitionId, ...names.keys};
+                return DropdownButtonFormField<String>(
+                  key: ValueKey(widget.partitionId),
+                  initialValue: widget.partitionId,
+                  decoration: const InputDecoration(
+                    labelText: 'Partition',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  items: [
+                    for (final id in ids)
+                      DropdownMenuItem(
+                        value: id,
+                        child: Text(
+                          (names[id] ?? '').isEmpty
+                              ? id
+                              : '${names[id]} ($id)',
+                        ),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) widget.onChanged(value);
+                  },
+                );
+              },
+            ),
+            const SizedBox(height: 8),
+            SelectableText(
+              providerWebhookUrl(
+                'https://api.stawi.org',
+                paysafeProvider,
+                widget.tenantId,
+                widget.partitionId,
+              ),
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontFamily: 'monospace',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
