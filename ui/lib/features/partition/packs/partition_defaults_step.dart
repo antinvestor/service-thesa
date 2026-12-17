@@ -39,6 +39,24 @@ const partitionDefaultRequirements = [
   ),
   PartitionDefaultRequirement(key: 'locale', label: 'Default language', fallback: 'en'),
   PartitionDefaultRequirement(key: 'branding_name', label: 'Brand name'),
+  PartitionDefaultRequirement(
+    key: 'branding_primary_colour',
+    label: 'Brand primary colour',
+    fallback: '#219c3f',
+  ),
+  PartitionDefaultRequirement(
+    key: 'branding_website_url',
+    label: 'Brand website URL',
+  ),
+  PartitionDefaultRequirement(key: 'support_url', label: 'Support URL'),
+  PartitionDefaultRequirement(
+    key: 'privacy_policy_url',
+    label: 'Privacy policy URL',
+  ),
+  PartitionDefaultRequirement(
+    key: 'terms_of_service_url',
+    label: 'Terms of service URL',
+  ),
 ];
 
 /// The partition properties as read: flat dotted values plus the optimistic
