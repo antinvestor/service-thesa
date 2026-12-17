@@ -90,18 +90,17 @@ void main() {
     );
     final result = await step.apply(_context, plan);
     expect(result.ok, isTrue);
-    expect(store.written, {
-      'support_contacts.email': 'help@example.com',
-      'branding_name': 'Stawi',
-    });
+    expect(store.written['support_contacts.email'], 'help@example.com');
+    expect(store.written['branding_name'], 'Stawi');
+    // The operator did not touch it and it was already set.
+    expect(store.written.containsKey('locale'), isFalse);
     expect(result.applied, contains('property:branding_name'));
   });
 
   test('verify passes once every property is present', () async {
     final store = _FakeStore({
-      'support_contacts.email': 'help@example.com',
-      'locale': 'en',
-      'branding_name': 'Stawi',
+      for (final requirement in partitionDefaultRequirements)
+        requirement.key: 'value-${requirement.key}',
     });
     final verification = await PartitionDefaultsStep(store: store).verify(_context);
     expect(verification.passed, isTrue);
