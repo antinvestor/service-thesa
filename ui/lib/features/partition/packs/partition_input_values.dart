@@ -77,6 +77,32 @@ const partitionInputFields = [
     label: 'Brand name',
     target: PartitionInputTarget.property,
   ),
+  PartitionInputField(
+    key: 'branding_primary_colour',
+    label: 'Brand primary colour',
+    hint: '#219c3f',
+    target: PartitionInputTarget.property,
+  ),
+  PartitionInputField(
+    key: 'branding_website_url',
+    label: 'Brand website URL',
+    target: PartitionInputTarget.property,
+  ),
+  PartitionInputField(
+    key: 'support_url',
+    label: 'Support URL',
+    target: PartitionInputTarget.property,
+  ),
+  PartitionInputField(
+    key: 'privacy_policy_url',
+    label: 'Privacy policy URL',
+    target: PartitionInputTarget.property,
+  ),
+  PartitionInputField(
+    key: 'terms_of_service_url',
+    label: 'Terms of service URL',
+    target: PartitionInputTarget.property,
+  ),
 ];
 
 /// The wizard input for the operator's raw text.
