@@ -38,6 +38,7 @@ import '../../../core/services/api_config.dart';
 import '../../../core/services/connect_client.dart';
 import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart';
 import '../../../core/services/tenant_context.dart';
+import '../packs/partition_defaults_step.dart';
 
 /// Configures one partition's admin integrations with the reusable wizard.
 class PartitionConfigPage extends ConsumerWidget {
@@ -99,6 +100,7 @@ class PartitionConfigPage extends ConsumerWidget {
           clients: _NoClients(),
           requiredClients: const {},
         ),
+        PartitionDefaultsStep(store: _TenancyDefaults(tenancyCli)),
       ],
     );
   }
@@ -345,6 +347,68 @@ class _TenancyAccess implements PartitionAccessStore {
       id: context.partitionId,
       properties: partition.properties,
     ));
+  }
+}
+
+/// Partition properties for the profile defaults pack: support contact,
+/// language and brand name, nested under their dotted paths.
+class _TenancyDefaults implements PartitionDefaultsStore {
+  _TenancyDefaults(this._cli);
+
+  final TenancyServiceClient _cli;
+
+  @override
+  Future<PartitionProperties> read(PartitionConfigContext context) async {
+    final partition =
+        (await _cli.getPartition(GetPartitionRequest(id: context.partitionId))).data;
+    return PartitionProperties(
+      values: {
+        for (final requirement in partitionDefaultRequirements)
+          requirement.key: _read(partition.properties, requirement.key),
+      },
+      version: partition.version,
+    );
+  }
+
+  @override
+  Future<void> write(
+    PartitionConfigContext context,
+    Map<String, String> changes,
+    int version,
+  ) async {
+    final partition =
+        (await _cli.getPartition(GetPartitionRequest(id: context.partitionId))).data;
+    for (final entry in changes.entries) {
+      _write(partition.properties, entry.key, entry.value);
+    }
+    await _cli.updatePartition(UpdatePartitionRequest(
+      id: context.partitionId,
+      properties: partition.properties,
+      version: version,
+    ));
+  }
+
+  static String _read(Struct properties, String dotted) {
+    final parts = dotted.split('.');
+    Value? value = properties.fields[parts.first];
+    for (final part in parts.skip(1)) {
+      if (value == null || !value.hasStructValue()) return '';
+      value = value.structValue.fields[part];
+    }
+    return value?.stringValue ?? '';
+  }
+
+  static void _write(Struct properties, String dotted, String value) {
+    final parts = dotted.split('.');
+    if (parts.length == 1) {
+      properties.fields[parts.first] = Value(stringValue: value);
+      return;
+    }
+    final child = (properties.fields[parts.first]?.hasStructValue() ?? false)
+        ? properties.fields[parts.first]!.structValue
+        : Struct();
+    _write(child, parts.skip(1).join('.'), value);
+    properties.fields[parts.first] = Value(structValue: child);
   }
 }
 
