@@ -6,10 +6,14 @@
     "directory": "./build/web",
     "not_found_handling": "single-page-application"
   },
-  "routes": [{ "pattern": "thesa.stawi.org", "custom_domain": true }],
   "env": {
+    "production": {
+      "name": "thesa",
+      "routes": [{ "pattern": "thesa.stawi.org", "custom_domain": true }]
+    },
     "dev": {
       "name": "thesa-dev",
+      "compatibility_date": "2026-04-07",
       "routes": [{ "pattern": "thesa-dev.stawi.org", "custom_domain": true }]
     }
   }
