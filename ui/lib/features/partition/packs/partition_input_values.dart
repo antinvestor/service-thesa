@@ -31,6 +31,7 @@ class PartitionInputField {
     this.target = PartitionInputTarget.setting,
     this.secret = false,
     this.hint = '',
+    this.group = '',
   });
 
   /// Setting key or dotted property path.
@@ -39,6 +40,15 @@ class PartitionInputField {
   final PartitionInputTarget target;
   final bool secret;
   final String hint;
+
+  /// Group heading; defaults from [target].
+  final String group;
+
+  String get groupLabel => group.isNotEmpty
+      ? group
+      : target == PartitionInputTarget.property
+      ? 'Partition properties'
+      : 'Notification channel settings';
 }
 
 /// The values the Thesa host can supply to the packs it composes.
