@@ -32,6 +32,7 @@ import '../../features/auth/data/auth_state_provider.dart';
 import '../../features/auth/ui/login_page.dart';
 import '../../features/auth/ui/splash_page.dart';
 import '../../features/dashboard/dashboard_page.dart';
+import '../../features/partition/pages/partition_config_page.dart';
 import '../../features/support/support_page.dart';
 import '../../features/profile/pages/device_detail_page.dart';
 import '../services/service_registry.dart';
@@ -153,6 +154,14 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/'}) {
             TrustageRouteModule(),
           ])
             ...module.buildRoutes(),
+          // Partition configuration wizard. It reads the active partition
+          // from the JWT context; the :id only names it in the URL.
+          GoRoute(
+            path: '/services/tenancy/partitions/:id/config',
+            pageBuilder: (context, state) => const NoTransitionPage(
+              child: PartitionConfigPage(),
+            ),
+          ),
           GoRoute(
             path: '/services/:serviceId',
             pageBuilder: (context, state) {

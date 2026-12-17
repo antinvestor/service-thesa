@@ -224,6 +224,14 @@ class _PartitionDetailContent extends ConsumerWidget {
                   label: const Text('Edit'),
                 ),
                 const SizedBox(width: 8),
+                OutlinedButton.icon(
+                  onPressed: () => context.go(
+                    '/services/tenancy/partitions/$partitionId/config',
+                  ),
+                  icon: const Icon(Icons.tune, size: 18),
+                  label: const Text('Configure'),
+                ),
+                const SizedBox(width: 8),
                 if (!isActiveContext)
                   ElevatedButton.icon(
                     onPressed: () {
