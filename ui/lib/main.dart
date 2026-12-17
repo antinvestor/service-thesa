@@ -30,6 +30,8 @@ import 'package:antinvestor_ui_tenancy/antinvestor_ui_tenancy.dart'
     show tenancyTransportProvider;
 import 'package:antinvestor_ui_trustage/antinvestor_ui_trustage.dart'
     show trustageTransportProvider;
+import 'package:stawi_ui_fort/stawi_ui_fort.dart'
+    show fortTransportProvider, FortRouteModule;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -47,6 +49,7 @@ import 'core/services/thesa_analytics_data_source.dart';
 import 'features/audit/audit_service.dart';
 import 'features/billing/billing_service.dart';
 import 'features/files/files_service.dart';
+import 'features/fort/fort_service.dart';
 import 'features/geolocation/geolocation_service.dart';
 import 'features/notification/notification_service.dart';
 import 'features/partition/partition_service.dart';
@@ -91,6 +94,7 @@ Future<void> main(List<String> args) async {
   registerGeolocationService();
   registerAuditService();
   registerTrustageService();
+  registerFortService();
 
   // Register permission manifests from all service UI libraries.
   // These declare the proto-defined permissions each service needs,
@@ -217,6 +221,13 @@ Future<void> main(List<String> args) async {
           return RuntimeTransport(
             runtime: runtime,
             baseUrl: Uri.parse(ApiConfig.trustageBaseUrl),
+          );
+        }),
+        fortTransportProvider.overrideWith((ref) {
+          final runtime = ref.watch(authRuntimeProvider);
+          return RuntimeTransport(
+            runtime: runtime,
+            baseUrl: Uri.parse(ApiConfig.fortBaseUrl),
           );
         }),
       ],
@@ -684,4 +695,8 @@ void _registerPermissionManifests() {
     ),
   );
 
+  // Fort deliverability service. The manifest is owned by its route module.
+  final PermissionManifest? fortManifest =
+      FortRouteModule().permissionManifest;
+  if (fortManifest != null) registry.register(fortManifest);
 }

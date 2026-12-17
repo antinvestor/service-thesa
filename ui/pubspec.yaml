@@ -99,6 +99,7 @@ dependencies:
   antinvestor_ui_tenancy: ^0.7.0
   antinvestor_ui_audit: ^0.5.0
   antinvestor_ui_trustage: ^0.3.1
+  stawi_ui_fort: ^0.2.0
 
 dev_dependencies:
   flutter_test:
