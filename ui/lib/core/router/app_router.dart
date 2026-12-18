@@ -158,9 +158,8 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/'}) {
           // from the JWT context; the :id only names it in the URL.
           GoRoute(
             path: '/services/tenancy/partitions/:id/config',
-            pageBuilder: (context, state) => const NoTransitionPage(
-              child: PartitionConfigPage(),
-            ),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: PartitionConfigPage()),
           ),
           GoRoute(
             path: '/services/:serviceId',

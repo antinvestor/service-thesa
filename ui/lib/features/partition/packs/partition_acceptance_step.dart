@@ -57,16 +57,17 @@ class PartitionAcceptanceStep extends PartitionConfigStep {
   @override
   Set<String> get permissions => const {};
 
-  List<PartitionConfigFinding> _findings(List<AcceptanceCheckResult> checks) => [
-    for (final check in checks)
-      PartitionConfigFinding(
-        resource: check.resource,
-        status: check.ok
-            ? PartitionConfigStatus.ok
-            : PartitionConfigStatus.needsAttention,
-        detail: check.detail,
-      ),
-  ];
+  List<PartitionConfigFinding> _findings(List<AcceptanceCheckResult> checks) =>
+      [
+        for (final check in checks)
+          PartitionConfigFinding(
+            resource: check.resource,
+            status: check.ok
+                ? PartitionConfigStatus.ok
+                : PartitionConfigStatus.needsAttention,
+            detail: check.detail,
+          ),
+      ];
 
   @override
   Future<PartitionConfigCheck> check(PartitionConfigContext context) async {

@@ -49,7 +49,11 @@ void main() {
     final input = buildPartitionInput(
       {'smtp_host': 'a', 'locale': 'en'},
       fields: const [
-        PartitionInputField(key: 'locale', label: 'Language', target: PartitionInputTarget.property),
+        PartitionInputField(
+          key: 'locale',
+          label: 'Language',
+          target: PartitionInputTarget.property,
+        ),
       ],
     );
     expect(input.values, {'locale': 'en'});

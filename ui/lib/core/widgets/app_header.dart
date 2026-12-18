@@ -1,5 +1,6 @@
 import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart';
-import 'package:antinvestor_ui_core/antinvestor_ui_core.dart' show AdminReturnButton;
+import 'package:antinvestor_ui_core/antinvestor_ui_core.dart'
+    show AdminReturnButton;
 import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart'
     show NotificationBadge;
 import 'package:flutter/material.dart';

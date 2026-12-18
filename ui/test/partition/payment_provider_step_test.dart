@@ -69,14 +69,14 @@ void main() {
     );
     final missing = await step.check(_context);
     expect(
-      missing.findings.firstWhere((f) => f.resource.startsWith('connection:')).status,
+      missing.findings
+          .firstWhere((f) => f.resource.startsWith('connection:'))
+          .status,
       PartitionConfigStatus.missing,
     );
     final configured = PaymentProviderStep(
       provider: paysafeProvider,
-      store: _FakeStore(
-        connection: const ProviderConnection(present: true),
-      ),
+      store: _FakeStore(connection: const ProviderConnection(present: true)),
     );
     expect((await configured.check(_context)).ok, isTrue);
   });
@@ -123,7 +123,12 @@ void main() {
       targetPartitionId: 'part2',
     );
     final check = await step.check(_context);
-    expect(check.findings.firstWhere((f) => f.resource.startsWith('connection:')).status, PartitionConfigStatus.blocked);
+    expect(
+      check.findings
+          .firstWhere((f) => f.resource.startsWith('connection:'))
+          .status,
+      PartitionConfigStatus.blocked,
+    );
     final plan = await step.plan(_context, _input);
     expect(plan.items.single.action, 'blocked');
   });
@@ -131,9 +136,7 @@ void main() {
   test('verify passes once the connection is configured', () async {
     final step = PaymentProviderStep(
       provider: paysafeProvider,
-      store: _FakeStore(
-        connection: const ProviderConnection(present: true),
-      ),
+      store: _FakeStore(connection: const ProviderConnection(present: true)),
     );
     expect((await step.verify(_context)).passed, isTrue);
   });
