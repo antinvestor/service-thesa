@@ -16,7 +16,8 @@
 // ignore_for_file: implementation_imports
 
 import 'package:antinvestor_api_settings/antinvestor_api_settings.dart';
-import 'package:antinvestor_api_settings/src/settings/v1/settings.connect.spec.dart' as spec;
+import 'package:antinvestor_api_settings/src/settings/v1/settings.connect.spec.dart'
+    as spec;
 import 'package:antinvestor_ui_core/antinvestor_ui_core.dart';
 import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart';
 import 'package:connectrpc/test.dart';
@@ -24,38 +25,51 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:thesa/features/partition/pages/partition_config_page.dart';
 
 void main() {
-  test('channel secrets are saved as secret settings, the rest are not', () async {
-    final sent = <SetRequest>[];
-    final transport = FakeTransportBuilder()
-        .unary(spec.SettingsService.set, (request, _) async {
-          sent.add(request);
-          return SetResponse();
-        })
-        .build();
-    const channels = [emailChannel, whatsappChannel];
-    final store = NotificationSettings(
-      SettingsReader(SettingsServiceClient(transport)),
-      channels,
-    );
-    final settings = [for (final channel in channels) ...channel.settings];
+  test(
+    'channel secrets are saved as secret settings, the rest are not',
+    () async {
+      final sent = <SetRequest>[];
+      final transport = FakeTransportBuilder().unary(spec.SettingsService.set, (
+        request,
+        _,
+      ) async {
+        sent.add(request);
+        return SetResponse();
+      }).build();
+      const channels = [emailChannel, whatsappChannel];
+      final store = NotificationSettings(
+        SettingsReader(SettingsServiceClient(transport)),
+        channels,
+      );
+      final settings = [for (final channel in channels) ...channel.settings];
 
-    await store.write(
-      const PartitionConfigContext(tenantId: 'tenant', partitionId: 'partition'),
-      {for (final setting in settings) setting.key: 'value of ${setting.key}'},
-    );
+      await store.write(
+        const PartitionConfigContext(
+          tenantId: 'tenant',
+          partitionId: 'partition',
+        ),
+        {
+          for (final setting in settings)
+            setting.key: 'value of ${setting.key}',
+        },
+      );
 
-    expect(
-      {for (final request in sent) request.key.object: request.secret},
-      {for (final setting in settings) setting.key: setting.secret},
-    );
-    expect(
-      {for (final request in sent) if (request.secret) request.key.object},
-      {
-        'smtp_password',
-        'whatsapp_app_secret',
-        'whatsapp_verify_token',
-        'whatsapp_access_token',
-      },
-    );
-  });
+      expect(
+        {for (final request in sent) request.key.object: request.secret},
+        {for (final setting in settings) setting.key: setting.secret},
+      );
+      expect(
+        {
+          for (final request in sent)
+            if (request.secret) request.key.object,
+        },
+        {
+          'smtp_password',
+          'whatsapp_app_secret',
+          'whatsapp_verify_token',
+          'whatsapp_access_token',
+        },
+      );
+    },
+  );
 }
