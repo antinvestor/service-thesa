@@ -6,6 +6,21 @@ import 'package:connectrpc/connect.dart' as connect;
 import 'package:connectrpc/protobuf.dart' as connect_protobuf;
 import 'package:connectrpc/protocol/connect.dart' as connect_protocol;
 
+/// What to tell someone whose sign-in is too old for a sensitive change
+/// (owner roles, payment methods, secrets): the services allow those only
+/// within five minutes of signing in. A private window, because signing out of
+/// Studio leaves the login session in the browser: signing in again there is
+/// skipped and does not count as recent.
+const freshLoginMessage =
+    'This change needs a recent sign-in, so it was not saved. Open Studio in '
+    'a private window, sign in there, and repeat it within 5 minutes.';
+
+/// Whether [err] is a service refusing a sign-in that is too old; the runtime
+/// carries the response body in the message.
+bool _needsFreshLogin(AuthError err) =>
+    err.code == AuthErrorCode.apiUnauthorized &&
+    err.message.contains('fresh login required');
+
 /// Connect RPC `Transport` that delegates every unary call through
 /// `AuthRuntime.fetch`.
 ///
@@ -109,13 +124,26 @@ class RuntimeTransport implements connect.Transport {
       }
       final absoluteUrl = _absoluteUrl(baseUrl, req.url);
 
-      Future<ApiResponse> call() => runtime.fetch(
-        absoluteUrl,
-        method: req.method,
-        headers: headersMap.isEmpty ? null : headersMap,
-        body: body,
-        timeout: timeout,
-      );
+      Future<ApiResponse> call() async {
+        try {
+          return await runtime.fetch(
+            absoluteUrl,
+            method: req.method,
+            headers: headersMap.isEmpty ? null : headersMap,
+            body: body,
+            timeout: timeout,
+          );
+        } on AuthError catch (err) {
+          if (!_needsFreshLogin(err)) rethrow;
+          // Not `unauthenticated`: the session is valid, only too old for
+          // this change, and that code reads as "session expired".
+          throw connect.ConnectException(
+            connect.Code.failedPrecondition,
+            freshLoginMessage,
+            cause: err,
+          );
+        }
+      }
 
       final ApiResponse res;
       final signal = req.signal;

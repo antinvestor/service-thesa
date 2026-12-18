@@ -117,10 +117,10 @@ packages:
     dependency: "direct main"
     description:
       name: antinvestor_api_settings
-      sha256: ece236c0acf7675bbebfcfbd6b3791fd6bc642fa0de40b99f4b09399e057f874
+      sha256: e3abe94e57a91674e08b8ccc6c62919ae6b4204b95db5dae9ade89cf1a282946
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.0"
+    version: "2.1.0"
   antinvestor_api_signal:
     dependency: transitive
     description:

@@ -55,7 +55,7 @@ dependencies:
   antinvestor_api_billing: ^0.2.0
   antinvestor_api_payment: ^2.1.0
   antinvestor_api_ledger: ^2.0.0
-  antinvestor_api_settings: ^2.0.0
+  antinvestor_api_settings: ^2.1.0
   # Used directly only by lib/core/auth/migration.dart to wipe stale
   # legacy tokens on first launch after the auth-runtime migration.
   # antinvestor_auth_runtime also depends on it transitively; version

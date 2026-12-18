@@ -61,6 +61,8 @@ class PartitionConfigPage extends ConsumerStatefulWidget {
 }
 
 class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
+  static const _channels = [emailChannel, whatsappChannel];
+
   static final List<PartitionInputField> _fields = [
     ...partitionInputFields,
     for (final setting in whatsappChannel.settings)
@@ -119,11 +121,11 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
       return const Center(child: Text('Choose a partition first.'));
     }
 
-    final reader = _SettingsReader(settingsCli);
+    final reader = SettingsReader(settingsCli);
     final billingStore = _BillingStore(reader, billingCli);
     final defaults = _TenancyDefaults(tenancyCli);
     final paymentSettings = _PaymentSettings(reader);
-    final notificationSettings = _NotificationSettings(reader);
+    final notificationSettings = NotificationSettings(reader, _channels);
     final runtime = ref.watch(authRuntimeProvider);
     final checkout = CheckoutServiceClient(
       createRuntimeTransportFactory(runtime)(
@@ -158,7 +160,7 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
                 ledger: _LedgerSink(ledgerCli),
                 currencies: const ['USD'],
               ),
-              for (final channel in [emailChannel, whatsappChannel])
+              for (final channel in _channels)
                 NotificationChannelStep(
                   channel: NotificationChannel(
                     id: channel.id,
@@ -281,8 +283,9 @@ class _PartitionInputCard extends StatelessWidget {
 // Settings
 // ---------------------------------------------------------------------------
 
-class _SettingsReader {
-  _SettingsReader(this._cli);
+@visibleForTesting
+class SettingsReader {
+  SettingsReader(this._cli);
 
   final SettingsServiceClient _cli;
 
@@ -315,18 +318,20 @@ class _SettingsReader {
     return const SettingValue();
   }
 
-  Future<void> write(Setting key, String value) =>
-      _cli.set(SetRequest(key: key, value: value));
+  /// [secret] seals the value: no later read returns it, and only an owner or
+  /// admin may replace it.
+  Future<void> write(Setting key, String value, {bool secret = false}) =>
+      _cli.set(SetRequest(key: key, value: value, secret: secret));
 }
 
 class _PaymentSettings implements PaymentMethodsStore {
   _PaymentSettings(this._reader);
 
-  final _SettingsReader _reader;
+  final SettingsReader _reader;
 
   @override
   Future<List<String>?> read(PartitionScope scope) async {
-    final raw = (await _reader.read(_SettingsReader.methods)).value;
+    final raw = (await _reader.read(SettingsReader.methods)).value;
     if (raw == null || raw.trim().isEmpty) return null;
     try {
       final decoded = jsonDecode(raw);
@@ -346,13 +351,22 @@ class _PaymentSettings implements PaymentMethodsStore {
 
   @override
   Future<void> write(PartitionScope scope, List<String> methods) =>
-      _reader.write(_SettingsReader.methods, jsonEncode({'methods': methods}));
+      _reader.write(SettingsReader.methods, jsonEncode({'methods': methods}));
 }
 
-class _NotificationSettings implements NotificationSettingsStore {
-  _NotificationSettings(this._reader);
+@visibleForTesting
+class NotificationSettings implements NotificationSettingsStore {
+  NotificationSettings(this._reader, List<NotificationChannel> channels)
+    : _secretKeys = {
+        for (final channel in channels)
+          for (final setting in channel.settings)
+            if (setting.secret) setting.key,
+      };
 
-  final _SettingsReader _reader;
+  final SettingsReader _reader;
+
+  /// The settings the channels mark as secret (SMTP password, app secret, ...).
+  final Set<String> _secretKeys;
 
   @override
   Future<Map<String, SettingValue>> read(
@@ -372,7 +386,11 @@ class _NotificationSettings implements NotificationSettingsStore {
     Map<String, String> values,
   ) async {
     for (final entry in values.entries) {
-      await _reader.write(_reader.channel(entry.key), entry.value);
+      await _reader.write(
+        _reader.channel(entry.key),
+        entry.value,
+        secret: _secretKeys.contains(entry.key),
+      );
     }
   }
 }
@@ -810,7 +828,7 @@ class _NotificationProbe implements NotificationChannelProbe {
 class _BillingStore implements BillingStore {
   _BillingStore(this._reader, this._cli);
 
-  final _SettingsReader _reader;
+  final SettingsReader _reader;
   final billing.BillingServiceClient _cli;
 
   @override
@@ -857,7 +875,7 @@ class _BillingStore implements BillingStore {
 class _AcceptanceProbe implements AcceptanceProbe {
   _AcceptanceProbe(this._reader, this._billing, this._defaults);
 
-  final _SettingsReader _reader;
+  final SettingsReader _reader;
   final _BillingStore _billing;
   final _TenancyDefaults _defaults;
 
@@ -867,7 +885,7 @@ class _AcceptanceProbe implements AcceptanceProbe {
   ) async {
     final out = <AcceptanceCheckResult>[];
     try {
-      final methods = (await _reader.read(_SettingsReader.methods)).value ?? '';
+      final methods = (await _reader.read(SettingsReader.methods)).value ?? '';
       out.add(
         AcceptanceCheckResult(
           resource: 'payment methods',
