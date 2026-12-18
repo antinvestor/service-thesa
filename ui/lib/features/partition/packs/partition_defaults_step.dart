@@ -108,7 +108,7 @@ class PartitionDefaultsStep extends PartitionConfigStep {
       'Support contact, language and brand name stored on the partition.';
 
   @override
-  Set<String> get permissions => const {'tenancy_update'};
+  Set<String> get permissions => const {'partition_manage'};
 
   @override
   List<String> get auditEvents => const ['partition.updated'];
