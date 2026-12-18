@@ -11,7 +11,8 @@ class ThesaApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
-    final branding = ref.watch(thesaBrandingProvider).value ?? thesaFallbackBrand;
+    final branding =
+        ref.watch(thesaBrandingProvider).value ?? thesaFallbackBrand;
     final entry = ref.watch(thesaEntryProvider);
 
     return AdminEntryScope(
@@ -19,8 +20,14 @@ class ThesaApp extends ConsumerWidget {
       child: MaterialApp.router(
         title: branding.name.isEmpty ? 'Thesa Admin' : branding.name,
         debugShowCheckedModeBanner: false,
-        theme: AdminTheme.build(brightness: Brightness.light, branding: branding),
-        darkTheme: AdminTheme.build(brightness: Brightness.dark, branding: branding),
+        theme: AdminTheme.build(
+          brightness: Brightness.light,
+          branding: branding,
+        ),
+        darkTheme: AdminTheme.build(
+          brightness: Brightness.dark,
+          branding: branding,
+        ),
         themeMode: ref.watch(thesaThemeModeProvider),
         routerConfig: router,
       ),

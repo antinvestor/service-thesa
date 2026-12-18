@@ -696,7 +696,6 @@ void _registerPermissionManifests() {
   );
 
   // Fort deliverability service. The manifest is owned by its route module.
-  final PermissionManifest? fortManifest =
-      FortRouteModule().permissionManifest;
+  final PermissionManifest? fortManifest = FortRouteModule().permissionManifest;
   if (fortManifest != null) registry.register(fortManifest);
 }

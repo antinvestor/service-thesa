@@ -33,7 +33,8 @@ final thesaBrandingProvider = FutureProvider<AdminBranding>((ref) async {
     final repo = await ref.watch(partitionRepositoryProvider.future);
     final partition = await repo.getPartition(ctx.partitionId);
     final properties = <String, dynamic>{
-      for (final entry in partition.properties.fields.entries) entry.key: entry.value.stringValue,
+      for (final entry in partition.properties.fields.entries)
+        entry.key: entry.value.stringValue,
     };
     return AdminBranding.fromProperties(properties).merge(thesaFallbackBrand);
   } catch (_) {

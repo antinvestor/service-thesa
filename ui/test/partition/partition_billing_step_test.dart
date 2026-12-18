@@ -28,7 +28,8 @@ class _FakeBillingStore implements BillingStore {
   Map<String, String>? written;
 
   @override
-  Future<BillingSnapshot> read(PartitionConfigContext context) async => snapshot;
+  Future<BillingSnapshot> read(PartitionConfigContext context) async =>
+      snapshot;
 
   @override
   Future<void> writePolicy(
@@ -47,18 +48,26 @@ class _FakeBillingStore implements BillingStore {
 
 void main() {
   test('check reports the catalogue and each policy', () async {
-    final step = PartitionBillingStep(store: _FakeBillingStore(const BillingSnapshot()));
+    final step = PartitionBillingStep(
+      store: _FakeBillingStore(const BillingSnapshot()),
+    );
     final check = await step.check(_context);
     final byResource = {for (final f in check.findings) f.resource: f.status};
     expect(byResource['catalog'], PartitionConfigStatus.blocked);
-    expect(byResource['policy:document_base_url'], PartitionConfigStatus.missing);
+    expect(
+      byResource['policy:document_base_url'],
+      PartitionConfigStatus.missing,
+    );
     expect(check.ok, isFalse);
   });
 
   test('plan applies the entered policy and the fallbacks', () async {
     final step = PartitionBillingStep(
       store: _FakeBillingStore(
-        const BillingSnapshot(published: true, plans: [BillingPlanInfo(name: 'Starter', currency: 'USD')]),
+        const BillingSnapshot(
+          published: true,
+          plans: [BillingPlanInfo(name: 'Starter', currency: 'USD')],
+        ),
       ),
     );
     final plan = await step.plan(
@@ -110,7 +119,10 @@ void main() {
         },
       ),
     );
-    expect((await PartitionBillingStep(store: ready).verify(_context)).passed, isTrue);
+    expect(
+      (await PartitionBillingStep(store: ready).verify(_context)).passed,
+      isTrue,
+    );
     final noPlan = _FakeBillingStore(
       const BillingSnapshot(
         policies: {
@@ -120,6 +132,9 @@ void main() {
         },
       ),
     );
-    expect((await PartitionBillingStep(store: noPlan).verify(_context)).passed, isFalse);
+    expect(
+      (await PartitionBillingStep(store: noPlan).verify(_context)).passed,
+      isFalse,
+    );
   });
 }

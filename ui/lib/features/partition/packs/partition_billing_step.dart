@@ -34,8 +34,16 @@ const billingPolicyRequirements = [
     key: 'document_base_url',
     label: 'Document base URL',
   ),
-  BillingPolicyRequirement(key: 'layaway_days', label: 'Layaway days', fallback: '7'),
-  BillingPolicyRequirement(key: 'renewal_policy', label: 'Renewal policy', fallback: 'auto'),
+  BillingPolicyRequirement(
+    key: 'layaway_days',
+    label: 'Layaway days',
+    fallback: '7',
+  ),
+  BillingPolicyRequirement(
+    key: 'renewal_policy',
+    label: 'Renewal policy',
+    fallback: 'auto',
+  ),
 ];
 
 /// One plan in the published catalogue.
@@ -145,7 +153,8 @@ class PartitionBillingStep extends PartitionConfigStep {
           for (final requirement in requirements)
             PartitionConfigFinding(
               resource: 'policy:${requirement.key}',
-              status: (snapshot.policies[requirement.key] ?? '').trim().isNotEmpty
+              status:
+                  (snapshot.policies[requirement.key] ?? '').trim().isNotEmpty
                   ? PartitionConfigStatus.ok
                   : PartitionConfigStatus.missing,
               detail: requirement.label,

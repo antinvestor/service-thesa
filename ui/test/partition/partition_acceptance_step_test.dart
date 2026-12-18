@@ -36,8 +36,16 @@ void main() {
   test('check maps every prerequisite to a finding', () async {
     final step = PartitionAcceptanceStep(
       probe: _FakeProbe(const [
-        AcceptanceCheckResult(resource: 'payment methods', ok: true, detail: 'card'),
-        AcceptanceCheckResult(resource: 'billing plan', ok: false, detail: 'no published plan'),
+        AcceptanceCheckResult(
+          resource: 'payment methods',
+          ok: true,
+          detail: 'card',
+        ),
+        AcceptanceCheckResult(
+          resource: 'billing plan',
+          ok: false,
+          detail: 'no published plan',
+        ),
       ]),
     );
     final check = await step.check(_context);
