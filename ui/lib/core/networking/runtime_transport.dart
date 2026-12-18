@@ -8,10 +8,12 @@ import 'package:connectrpc/protocol/connect.dart' as connect_protocol;
 
 /// What to tell someone whose sign-in is too old for a sensitive change
 /// (owner roles, payment methods, secrets): the services allow those only
-/// within five minutes of signing in.
+/// within five minutes of signing in. A private window, because signing out of
+/// Studio leaves the login session in the browser: signing in again there is
+/// skipped and does not count as recent.
 const freshLoginMessage =
-    'This change needs a recent sign-in, so it was not saved. Sign out, sign '
-    'in again, and repeat it within 5 minutes.';
+    'This change needs a recent sign-in, so it was not saved. Open Studio in '
+    'a private window, sign in there, and repeat it within 5 minutes.';
 
 /// Whether [err] is a service refusing a sign-in that is too old; the runtime
 /// carries the response body in the message.
