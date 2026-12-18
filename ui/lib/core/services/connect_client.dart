@@ -10,13 +10,7 @@ import 'package:antinvestor_api_ledger/antinvestor_api_ledger.dart'
 import 'package:antinvestor_api_notification/antinvestor_api_notification.dart'
     hide SearchRequest, SearchResponse;
 import 'package:antinvestor_api_payment/antinvestor_api_payment.dart'
-    hide
-        SearchRequest,
-        SearchResponse,
-        STATE,
-        STATUS,
-        LedgerServiceClient,
-        BillingServiceClient;
+    hide SearchRequest, SearchResponse, STATE, STATUS;
 import 'package:antinvestor_api_profile/antinvestor_api_profile.dart'
     hide Struct, STATE, STATUS;
 import 'package:antinvestor_api_settings/antinvestor_api_settings.dart';

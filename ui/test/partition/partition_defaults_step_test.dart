@@ -52,7 +52,10 @@ void main() {
     final store = _FakeStore({'locale': 'en'});
     final check = await PartitionDefaultsStep(store: store).check(_context);
     final byKey = {for (final f in check.findings) f.resource: f.status};
-    expect(byKey['property:support_contacts.email'], PartitionConfigStatus.missing);
+    expect(
+      byKey['property:support_contacts.email'],
+      PartitionConfigStatus.missing,
+    );
     expect(byKey['property:locale'], PartitionConfigStatus.ok);
     expect(byKey['property:branding_name'], PartitionConfigStatus.missing);
     expect(check.ok, isFalse);
@@ -64,10 +67,7 @@ void main() {
     final plan = await step.plan(
       _context,
       const PartitionConfigInput(
-        values: {
-          'support_contacts.email': 'help@example.com',
-          'locale': 'en',
-        },
+        values: {'support_contacts.email': 'help@example.com', 'locale': 'en'},
       ),
     );
     final actions = {for (final i in plan.items) i.resource: i.action};
@@ -102,7 +102,9 @@ void main() {
       for (final requirement in partitionDefaultRequirements)
         requirement.key: 'value-${requirement.key}',
     });
-    final verification = await PartitionDefaultsStep(store: store).verify(_context);
+    final verification = await PartitionDefaultsStep(
+      store: store,
+    ).verify(_context);
     expect(verification.passed, isTrue);
   });
 

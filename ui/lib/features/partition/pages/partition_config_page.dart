@@ -18,13 +18,17 @@
 
 import 'dart:convert';
 
-import 'package:antinvestor_api_common/antinvestor_api_common.dart' show Struct, Value;
-import 'package:antinvestor_api_billing/antinvestor_api_billing.dart' as billing;
+import 'package:antinvestor_api_common/antinvestor_api_common.dart'
+    show Struct, Value;
+import 'package:antinvestor_api_billing/antinvestor_api_billing.dart'
+    as billing;
 import 'package:antinvestor_api_notification/antinvestor_api_notification.dart';
 import 'package:antinvestor_api_ledger/antinvestor_api_ledger.dart';
-import 'package:antinvestor_api_ledger/src/common/v1/common.pb.dart' as ledger_common;
+import 'package:antinvestor_api_ledger/src/common/v1/common.pb.dart'
+    as ledger_common;
 import 'package:antinvestor_api_payment/src/checkout/v1/checkout.connect.client.dart';
-import 'package:antinvestor_api_payment/src/checkout/v1/checkout.pb.dart' as checkout_pb;
+import 'package:antinvestor_api_payment/src/checkout/v1/checkout.pb.dart'
+    as checkout_pb;
 import 'package:antinvestor_api_settings/antinvestor_api_settings.dart';
 import 'package:antinvestor_api_tenancy/antinvestor_api_tenancy.dart';
 import 'package:antinvestor_ui_core/antinvestor_ui_core.dart';
@@ -33,7 +37,6 @@ import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart';
 import 'package:antinvestor_ui_payment/antinvestor_ui_payment.dart';
 import 'package:antinvestor_ui_tenancy/antinvestor_ui_tenancy.dart'
     hide jwtTenantContextProvider, tenancyServiceClientProvider;
-import 'package:connectrpc/connect.dart' show Code, ConnectException;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -78,7 +81,6 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
     for (final field in _fields) field.key: TextEditingController(),
   };
 
-
   @override
   void dispose() {
     for (final controller in _controllers.values) {
@@ -107,7 +109,10 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
     final notificationCli = ref.watch(notificationServiceClientProvider);
     final billingCli = ref.watch(billingServiceClientProvider);
 
-    if (tenant == null || settingsCli == null || tenancyCli == null || ledgerCli == null) {
+    if (tenant == null ||
+        settingsCli == null ||
+        tenancyCli == null ||
+        ledgerCli == null) {
       return const Center(child: CircularProgressIndicator());
     }
     if (tenant.partitionId.isEmpty) {
@@ -121,7 +126,10 @@ class _PartitionConfigPageState extends ConsumerState<PartitionConfigPage> {
     final notificationSettings = _NotificationSettings(reader);
     final runtime = ref.watch(authRuntimeProvider);
     final checkout = CheckoutServiceClient(
-      createRuntimeTransportFactory(runtime)(Uri.parse(ApiConfig.checkoutBaseUrl), const []),
+      createRuntimeTransportFactory(runtime)(
+        Uri.parse(ApiConfig.checkoutBaseUrl),
+        const [],
+      ),
     );
     final context0 = PartitionConfigContext(
       tenantId: tenant.tenantId,
@@ -233,7 +241,9 @@ class _PartitionInputCard extends StatelessWidget {
               'the stored value; secrets are never shown.',
               style: theme.textTheme.bodySmall,
             ),
-            for (final group in {for (final field in fields) field.groupLabel}) ...[
+            for (final group in {
+              for (final field in fields) field.groupLabel,
+            }) ...[
               const SizedBox(height: 12),
               Text(group, style: theme.textTheme.labelLarge),
               const SizedBox(height: 8),
@@ -283,11 +293,19 @@ class _SettingsReader {
     module: 'payment_methods',
   );
 
-  Setting channel(String key) =>
-      Setting(name: 'notification', object: key, objectId: 'default', module: 'notification');
+  Setting channel(String key) => Setting(
+    name: 'notification',
+    object: key,
+    objectId: 'default',
+    module: 'notification',
+  );
 
-  Setting billing(String key) =>
-      Setting(name: 'billing', object: key, objectId: 'default', module: 'billing');
+  Setting billing(String key) => Setting(
+    name: 'billing',
+    object: key,
+    objectId: 'default',
+    module: 'billing',
+  );
 
   Future<SettingValue> read(Setting key) async {
     final resp = await _cli.get(GetRequest(key: key));
@@ -319,7 +337,11 @@ class _PaymentSettings implements PaymentMethodsStore {
     } catch (_) {
       // fall through to the comma form
     }
-    return raw.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    return raw
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
   }
 
   @override
@@ -345,7 +367,10 @@ class _NotificationSettings implements NotificationSettingsStore {
   }
 
   @override
-  Future<void> write(PartitionConfigContext context, Map<String, String> values) async {
+  Future<void> write(
+    PartitionConfigContext context,
+    Map<String, String> values,
+  ) async {
     for (final entry in values.entries) {
       await _reader.write(_reader.channel(entry.key), entry.value);
     }
@@ -363,7 +388,9 @@ class _CheckoutMethods implements PaymentMethodsSource {
 
   @override
   Future<List<PaymentMethodOption>> available(PartitionScope scope) async {
-    final resp = await _cli.listPaymentMethods(checkout_pb.ListPaymentMethodsRequest());
+    final resp = await _cli.listPaymentMethods(
+      checkout_pb.ListPaymentMethodsRequest(),
+    );
     return [
       for (final m in resp.data)
         PaymentMethodOption(
@@ -388,7 +415,9 @@ class _LedgerSink implements PaymentLedgerSink {
   @override
   Future<Set<String>> existing(PartitionScope scope, Set<String> ids) async {
     final found = <String>{};
-    await for (final page in _cli.searchAccounts(ledger_common.SearchRequest())) {
+    await for (final page in _cli.searchAccounts(
+      ledger_common.SearchRequest(),
+    )) {
       for (final account in page.data) {
         if (ids.contains(account.id)) found.add(account.id);
       }
@@ -398,7 +427,10 @@ class _LedgerSink implements PaymentLedgerSink {
   }
 
   @override
-  Future<void> create(PartitionScope scope, LedgerRequirement requirement) async {
+  Future<void> create(
+    PartitionScope scope,
+    LedgerRequirement requirement,
+  ) async {
     if (requirement.isLedger) {
       final type = switch (requirement.id.split('-').last) {
         'pay_liabilities' => LedgerType.LIABILITY,
@@ -462,55 +494,87 @@ class _TenancyAccess implements PartitionAccessStore {
   @override
   Future<void> createRole(PartitionConfigContext context, String name) =>
       _cli.createPartitionRole(
-        CreatePartitionRoleRequest(partitionId: context.partitionId, name: name),
+        CreatePartitionRoleRequest(
+          partitionId: context.partitionId,
+          name: name,
+        ),
       );
 
   @override
-  Future<List<PartitionPrincipalInfo>> principals(PartitionConfigContext context) async {
+  Future<List<PartitionPrincipalInfo>> principals(
+    PartitionConfigContext context,
+  ) async {
     final out = <PartitionPrincipalInfo>[];
-    await for (final page in _cli.listAccess(ListAccessRequest(partitionId: context.partitionId))) {
+    await for (final page in _cli.listAccess(
+      ListAccessRequest(partitionId: context.partitionId),
+    )) {
       for (final access in page.data) {
-        out.add(PartitionPrincipalInfo(
-          id: access.profileId,
-          label: access.profileId,
-          roles: access.roles.toList(),
-        ));
+        out.add(
+          PartitionPrincipalInfo(
+            id: access.profileId,
+            label: access.profileId,
+            roles: access.roles.toList(),
+          ),
+        );
       }
     }
     return out;
   }
 
   @override
-  Future<void> assignRole(PartitionConfigContext context, String principalId, String role) async {
+  Future<void> assignRole(
+    PartitionConfigContext context,
+    String principalId,
+    String role,
+  ) async {
     AccessObject? found;
-    await for (final page in _cli.listAccess(ListAccessRequest(partitionId: context.partitionId))) {
+    await for (final page in _cli.listAccess(
+      ListAccessRequest(partitionId: context.partitionId),
+    )) {
       for (final access in page.data) {
         if (access.profileId == principalId) found = access;
       }
     }
-    final access = found ??
+    final access =
+        found ??
         (await _cli.createAccess(
-          CreateAccessRequest(partitionId: context.partitionId, profileId: principalId),
+          CreateAccessRequest(
+            partitionId: context.partitionId,
+            profileId: principalId,
+          ),
         )).data;
     final roles = {...access.roles, role}.toList();
-    await _cli.setAccessRoles(SetAccessRolesRequest(accessId: access.id, roles: roles));
+    await _cli.setAccessRoles(
+      SetAccessRolesRequest(accessId: access.id, roles: roles),
+    );
   }
 
   @override
   Future<String?> defaultRole(PartitionConfigContext context) async {
-    final partition = (await _cli.getPartition(GetPartitionRequest(id: context.partitionId))).data;
+    final partition = (await _cli.getPartition(
+      GetPartitionRequest(id: context.partitionId),
+    )).data;
     final value = partition.properties.fields['default_role'];
-    return value == null || value.stringValue.isEmpty ? null : value.stringValue;
+    return value == null || value.stringValue.isEmpty
+        ? null
+        : value.stringValue;
   }
 
   @override
-  Future<void> setDefaultRole(PartitionConfigContext context, String role) async {
-    final partition = (await _cli.getPartition(GetPartitionRequest(id: context.partitionId))).data;
+  Future<void> setDefaultRole(
+    PartitionConfigContext context,
+    String role,
+  ) async {
+    final partition = (await _cli.getPartition(
+      GetPartitionRequest(id: context.partitionId),
+    )).data;
     partition.properties.fields['default_role'] = Value(stringValue: role);
-    await _cli.updatePartition(UpdatePartitionRequest(
-      id: context.partitionId,
-      properties: partition.properties,
-    ));
+    await _cli.updatePartition(
+      UpdatePartitionRequest(
+        id: context.partitionId,
+        properties: partition.properties,
+      ),
+    );
   }
 }
 
@@ -523,8 +587,9 @@ class _TenancyDefaults implements PartitionDefaultsStore {
 
   @override
   Future<PartitionProperties> read(PartitionConfigContext context) async {
-    final partition =
-        (await _cli.getPartition(GetPartitionRequest(id: context.partitionId))).data;
+    final partition = (await _cli.getPartition(
+      GetPartitionRequest(id: context.partitionId),
+    )).data;
     return PartitionProperties(
       values: {
         for (final requirement in partitionDefaultRequirements)
@@ -540,16 +605,19 @@ class _TenancyDefaults implements PartitionDefaultsStore {
     Map<String, String> changes,
     int version,
   ) async {
-    final partition =
-        (await _cli.getPartition(GetPartitionRequest(id: context.partitionId))).data;
+    final partition = (await _cli.getPartition(
+      GetPartitionRequest(id: context.partitionId),
+    )).data;
     for (final entry in changes.entries) {
       _write(partition.properties, entry.key, entry.value);
     }
-    await _cli.updatePartition(UpdatePartitionRequest(
-      id: context.partitionId,
-      properties: partition.properties,
-      version: version,
-    ));
+    await _cli.updatePartition(
+      UpdatePartitionRequest(
+        id: context.partitionId,
+        properties: partition.properties,
+        version: version,
+      ),
+    );
   }
 
   static String _read(Struct properties, String dotted) {
@@ -580,7 +648,9 @@ class _TenancyDefaults implements PartitionDefaultsStore {
 /// deployment's admin manifests.
 class _NoClients implements PartitionClientStore {
   @override
-  Future<List<PartitionClientInfo>> clients(PartitionConfigContext context) async => const [];
+  Future<List<PartitionClientInfo>> clients(
+    PartitionConfigContext context,
+  ) async => const [];
 
   @override
   Future<void> setRedirectUris(

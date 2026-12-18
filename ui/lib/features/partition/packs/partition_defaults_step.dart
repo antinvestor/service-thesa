@@ -37,7 +37,11 @@ const partitionDefaultRequirements = [
     key: 'support_contacts.email',
     label: 'Support email',
   ),
-  PartitionDefaultRequirement(key: 'locale', label: 'Default language', fallback: 'en'),
+  PartitionDefaultRequirement(
+    key: 'locale',
+    label: 'Default language',
+    fallback: 'en',
+  ),
   PartitionDefaultRequirement(key: 'branding_name', label: 'Brand name'),
   PartitionDefaultRequirement(
     key: 'branding_primary_colour',
