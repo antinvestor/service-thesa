@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import 'page_header.dart';
@@ -160,17 +160,15 @@ class ServiceAnalyticsPage extends StatelessWidget {
           if (chartTitle != null)
             Text(
               chartTitle!,
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
           if (chartSubtitle != null) ...[
             const SizedBox(height: 4),
             Text(
               chartSubtitle!,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
           ],
           if (chartTitle != null || chartSubtitle != null)
@@ -205,9 +203,8 @@ class ServiceAnalyticsPage extends StatelessWidget {
         children: [
           Text(
             'Recent Events',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 16),
           if (events.isEmpty)
@@ -296,9 +293,8 @@ class _KpiCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             kpi.value,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
         ],
       ),
@@ -341,15 +337,13 @@ class _EventTile extends StatelessWidget {
               children: [
                 Text(
                   event.title,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 Text(
                   event.timeAgo,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.onSurfaceMuted,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall
+                      ?.copyWith(color: AppColors.onSurfaceMuted),
                 ),
               ],
             ),

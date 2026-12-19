@@ -1,5 +1,5 @@
 import 'package:antinvestor_api_tenancy/antinvestor_api_tenancy.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/services/tenant_context.dart';
@@ -50,9 +50,8 @@ class PermissionsTab extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               error.toString(),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -83,9 +82,8 @@ class PermissionsTab extends ConsumerWidget {
                 children: [
                   Text(
                     '${visibleNamespaces.length} service namespace${visibleNamespaces.length == 1 ? '' : 's'} registered',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.onSurfaceMuted,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.onSurfaceMuted),
                   ),
                   Row(
                     children: [
@@ -537,9 +535,8 @@ class _PermissionManagerPageState extends State<_PermissionManagerPage> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
         setState(() => _saving = false);
       }
     }
@@ -578,9 +575,8 @@ class _PermissionManagerPageState extends State<_PermissionManagerPage> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
         setState(() => _saving = false);
       }
     }
@@ -670,9 +666,8 @@ class _PermissionManagerPageState extends State<_PermissionManagerPage> {
         children: [
           Text(
             'Select Profile',
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
           Row(

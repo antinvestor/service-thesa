@@ -1,5 +1,5 @@
 import 'package:antinvestor_api_profile/antinvestor_api_profile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/services/service_definition.dart';
@@ -80,9 +80,8 @@ class _RosterPageState extends ConsumerState<RosterPage> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -114,9 +113,8 @@ class _RosterPageState extends ConsumerState<RosterPage> {
                 children: [
                   Text(
                     'Search Roster',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -193,9 +191,8 @@ class _RosterPageState extends ConsumerState<RosterPage> {
           if (_results != null) ...[
             Text(
               '${_results!.length} roster entries found',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 8),
             if (_results!.isEmpty)

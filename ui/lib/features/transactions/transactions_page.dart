@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/entity_list_page.dart';
@@ -157,10 +157,8 @@ class _TxnStatusBadge extends StatelessWidget {
       ),
       child: Text(
         status,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: _color,
-          fontWeight: FontWeight.w600,
-        ),
+        style: Theme.of(context).textTheme.labelSmall
+            ?.copyWith(color: _color, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -204,9 +202,8 @@ class _Row extends StatelessWidget {
           Text(label, style: Theme.of(context).textTheme.bodySmall),
           Text(
             value,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
         ],
       ),

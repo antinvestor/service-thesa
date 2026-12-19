@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/services/service_definition.dart';
@@ -33,16 +33,14 @@ class ServiceAccountsPage extends ConsumerWidget {
           const SizedBox(height: 16),
           Text(
             'Service Accounts',
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           Text(
             'Service account management will be available in a future API update.',
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: AppColors.onSurfaceMuted),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: AppColors.onSurfaceMuted),
           ),
         ],
       ),

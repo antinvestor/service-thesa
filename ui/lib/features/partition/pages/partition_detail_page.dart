@@ -1,5 +1,5 @@
 import 'package:antinvestor_api_tenancy/antinvestor_api_tenancy.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -44,9 +44,8 @@ class PartitionDetailPage extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               error.toString(),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
@@ -136,15 +135,13 @@ class _PartitionDetailContent extends ConsumerWidget {
       ref.invalidate(partitionDetailProvider(partitionId));
       ref.invalidate(partitionsProvider);
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Partition updated')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Partition updated')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -268,9 +265,8 @@ class _PartitionDetailContent extends ConsumerWidget {
                 if (partition.hasCreatedAt())
                   Text(
                     'Created: ${DateFormat.yMMMd().format(partition.createdAt.toDateTime())}',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.onSurfaceMuted,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.onSurfaceMuted),
                   ),
               ],
             ),
@@ -685,9 +681,8 @@ class _OverviewTab extends ConsumerWidget {
                 const SizedBox(width: 8),
                 Text(
                   title,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  style: Theme.of(context).textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -718,9 +713,8 @@ class _DetailRow extends StatelessWidget {
             width: 110,
             child: Text(
               label,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
           ),
           if (icon != null) ...[
@@ -730,9 +724,8 @@ class _DetailRow extends StatelessWidget {
           Expanded(
             child: Text(
               value,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(fontWeight: FontWeight.w500),
             ),
           ),
         ],
@@ -759,9 +752,8 @@ class _BoolRow extends StatelessWidget {
             width: 110,
             child: Text(
               label,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
           ),
           Icon(
@@ -776,9 +768,8 @@ class _BoolRow extends StatelessWidget {
               children: [
                 Text(
                   value ? 'Enabled' : 'Disabled',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 if (description != null)
                   Text(
@@ -935,9 +926,8 @@ class _EditPartitionDialogState extends State<_EditPartitionDialog> {
               // ── Basic ──
               Text(
                 'Basic Information',
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -981,9 +971,8 @@ class _EditPartitionDialogState extends State<_EditPartitionDialog> {
               // ── Configuration ──
               Text(
                 'Configuration',
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 8),
               SwitchListTile(
@@ -1013,9 +1002,8 @@ class _EditPartitionDialogState extends State<_EditPartitionDialog> {
               // ── Support ──
               Text(
                 'Support Contacts',
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -1092,15 +1080,13 @@ class _RolesTab extends ConsumerWidget {
       );
       ref.invalidate(partitionRolesForPartitionProvider(partitionId));
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Role created')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Role created')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -1122,15 +1108,13 @@ class _RolesTab extends ConsumerWidget {
       await repo.removePartitionRole(role.id);
       ref.invalidate(partitionRolesForPartitionProvider(partitionId));
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Role removed')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Role removed')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -1242,15 +1226,13 @@ class _AccessTab extends ConsumerWidget {
       await repo.createAccess(partitionId: partitionId, profileId: result);
       ref.invalidate(accessForPartitionProvider(partitionId));
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Access granted')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Access granted')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -1272,15 +1254,13 @@ class _AccessTab extends ConsumerWidget {
       await repo.removeAccess(access.id);
       ref.invalidate(accessForPartitionProvider(partitionId));
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Access removed')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Access removed')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -1427,15 +1407,13 @@ class _AccessRolesSection extends ConsumerWidget {
       );
       ref.invalidate(accessRolesForAccessProvider(accessId));
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Role assigned')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Role assigned')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -1450,15 +1428,13 @@ class _AccessRolesSection extends ConsumerWidget {
       await repo.removeAccessRole(role.id);
       ref.invalidate(accessRolesForAccessProvider(accessId));
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Role removed')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Role removed')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -1491,9 +1467,8 @@ class _AccessRolesSection extends ConsumerWidget {
               children: [
                 Text(
                   'Assigned Roles',
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.labelMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const Spacer(),
                 TextButton.icon(
@@ -1614,9 +1589,8 @@ class _GrantAccessDialogState extends State<_GrantAccessDialog> {
           children: [
             Text(
               'Search by contact (email or phone)',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 12),
             Row(
@@ -1685,9 +1659,8 @@ class _GrantAccessDialogState extends State<_GrantAccessDialog> {
             const SizedBox(height: 8),
             Text(
               'Or enter Profile ID directly',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 8),
             TextField(
@@ -1817,8 +1790,7 @@ class _CreateClientDialogState extends State<_CreateClientDialog> {
                   decoration: const InputDecoration(
                     labelText: 'Grant Types',
                     hintText: 'e.g. authorization_code,refresh_token',
-                    helperText:
-                        'Valid: authorization_code, client_credentials, refresh_token, implicit',
+                    helperText: 'Valid: authorization_code, client_credentials, refresh_token, implicit',
                   ),
                   validator: validateGrantTypes,
                 ),
@@ -1839,8 +1811,7 @@ class _CreateClientDialogState extends State<_CreateClientDialog> {
                     labelText: 'Redirect URIs',
                     hintText:
                         'e.g. https://app.example.com/callback,myapp://auth',
-                    helperText:
-                        'Comma-separated. Must have scheme (https:// or custom://)',
+                    helperText: 'Comma-separated. Must have scheme (https:// or custom://)',
                   ),
                   maxLines: 2,
                   validator: validateRedirectUris,
@@ -1915,16 +1886,14 @@ class _PlaceholderTab extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             title,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: AppColors.onSurfaceMuted),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: AppColors.onSurfaceMuted),
           ),
           const SizedBox(height: 8),
           Text(
             subtitle,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.onSurfaceMuted),
           ),
         ],
       ),
@@ -1955,9 +1924,8 @@ class _ErrorState extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             detail,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.onSurfaceMuted),
           ),
           if (onRetry != null) ...[
             const SizedBox(height: 12),

@@ -1,6 +1,6 @@
 import 'package:antinvestor_ui_core/analytics/analytics_models.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/services/thesa_analytics_data_source.dart';
@@ -222,9 +222,8 @@ class _AnalyticsPageState extends ConsumerState<AnalyticsPage> {
               final value = snapshot.data ?? 0;
               return Text(
                 _formatNumber(value),
-                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: Theme.of(context).textTheme.headlineLarge
+                    ?.copyWith(fontWeight: FontWeight.w700),
               );
             },
           ),
@@ -430,9 +429,8 @@ class _GroupedBar extends StatelessWidget {
             ),
             Text(
               display,
-              style: Theme.of(
-                context,
-              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.labelMedium
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
           ],
         ),

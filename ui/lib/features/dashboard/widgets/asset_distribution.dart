@@ -1,6 +1,6 @@
 import 'package:antinvestor_ui_core/analytics/analytics_models.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/services/thesa_analytics_data_source.dart';
 import '../../../core/theme/app_colors.dart';
@@ -183,9 +183,8 @@ class _LegendItem extends StatelessWidget {
         ),
         Text(
           value,
-          style: Theme.of(
-            context,
-          ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+          style: Theme.of(context).textTheme.labelMedium
+              ?.copyWith(fontWeight: FontWeight.w600),
         ),
       ],
     );

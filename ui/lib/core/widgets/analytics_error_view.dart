@@ -1,5 +1,5 @@
 import 'package:antinvestor_ui_core/analytics/thesa_analytics_data_source.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
@@ -79,9 +79,8 @@ class AnalyticsErrorView extends StatelessWidget {
             child: Text(
               info.title,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
           ),
         ],
@@ -99,9 +98,8 @@ class AnalyticsErrorView extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               info.title,
-              style: Theme.of(
-                context,
-              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Padding(
@@ -109,9 +107,8 @@ class AnalyticsErrorView extends StatelessWidget {
               child: Text(
                 info.detail,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.onSurfaceMuted,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: AppColors.onSurfaceMuted),
               ),
             ),
             if (onRetry != null) ...[

@@ -216,9 +216,8 @@ class PartitionRepository {
 
   /// List all registered service namespaces with their permissions and role bindings.
   Future<List<ServiceNamespaceObject>> listServiceNamespaces() async =>
-      (await _client.listServiceNamespaces(
-        ListServiceNamespacesRequest(),
-      )).data;
+      (await _client.listServiceNamespaces(ListServiceNamespacesRequest()))
+          .data;
 
   /// Grant a specific permission to a profile within a service namespace.
   Future<void> grantPermission({

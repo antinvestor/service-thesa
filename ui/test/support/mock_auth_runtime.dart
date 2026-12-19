@@ -197,6 +197,29 @@ class MockAuthRuntime implements AuthRuntime {
   }
 
   @override
+  Future<ApiResponse> send(
+    String path, {
+    String method = 'GET',
+    Map<String, String>? headers,
+    Object? body,
+    Duration? timeout,
+  }) => fetch(
+    path,
+    method: method,
+    headers: headers,
+    body: body,
+    timeout: timeout,
+  );
+
+  @override
+  Future<AuthenticatedSocket> connect(
+    String path, {
+    Map<String, String>? headers,
+    Duration? pingInterval,
+    Duration? timeout,
+  }) => throw UnsupportedError('MockAuthRuntime does not open sockets');
+
+  @override
   Future<ApiResponse> upload(
     String path, {
     required String fieldName,

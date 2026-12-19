@@ -2,7 +2,7 @@ import 'package:antinvestor_ui_core/analytics/analytics_dashboard.dart';
 import 'package:antinvestor_ui_device/antinvestor_ui_device.dart' as device_lib;
 import 'package:antinvestor_ui_profile/antinvestor_ui_profile.dart'
     as profile_lib;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/service_definition.dart';
 import '../../core/services/service_registry.dart';

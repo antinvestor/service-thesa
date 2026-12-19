@@ -1,6 +1,6 @@
 import 'package:antinvestor_ui_core/analytics/analytics_dashboard.dart';
 import 'package:stawi_ui_fort/stawi_ui_fort.dart' as fort_lib;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/service_definition.dart';
 import '../../core/services/service_registry.dart';
@@ -14,8 +14,7 @@ const fortServiceDef = ServiceDefinition(
   label: 'Email Deliverability',
   icon: Icons.mark_email_read_outlined,
   activeIcon: Icons.mark_email_read,
-  description:
-      'Domain authentication, IP warmup, reputation monitoring, and delivery policy management',
+  description: 'Domain authentication, IP warmup, reputation monitoring, and delivery policy management',
   requiredPermissions: {'fort_domain_view'},
   subFeatures: [
     SubFeatureDefinition(

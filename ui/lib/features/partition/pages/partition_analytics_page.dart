@@ -1,5 +1,5 @@
 import 'package:antinvestor_ui_core/analytics/analytics_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/services/service_definition.dart';
@@ -125,9 +125,8 @@ class _TopPartitionsTableState extends State<_TopPartitionsTable> {
         children: [
           Text(
             'Top Partitions by Organizations Created (30d)',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 16),
           FutureBuilder<List<TopNItem>>(

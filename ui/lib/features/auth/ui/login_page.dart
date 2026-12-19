@@ -1,6 +1,6 @@
 import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart'
     show authRuntimeProvider;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -92,17 +92,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   const SizedBox(height: 4),
                   Text(
                     'Admin Console',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.onSurfaceMuted,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: AppColors.onSurfaceMuted),
                   ),
                   const SizedBox(height: 32),
                   Text(
                     'Sign in to access the administration dashboard.',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.onSurfaceMuted,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.onSurfaceMuted),
                   ),
                   const SizedBox(height: 32),
                   // Error message
@@ -167,9 +165,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   const SizedBox(height: 24),
                   Text(
                     'Secured by Antinvestor Identity',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.onSurfaceMuted,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall
+                        ?.copyWith(color: AppColors.onSurfaceMuted),
                   ),
                 ],
               ),

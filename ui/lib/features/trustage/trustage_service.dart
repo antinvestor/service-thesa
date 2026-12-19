@@ -1,6 +1,6 @@
 import 'package:antinvestor_ui_core/analytics/analytics_dashboard.dart';
 import 'package:antinvestor_ui_trustage/antinvestor_ui_trustage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/service_definition.dart';
 import '../../core/services/service_registry.dart';
@@ -31,8 +31,7 @@ const trustageServiceDef = ServiceDefinition(
       id: 'executions',
       label: 'Execution Queue',
       icon: Icons.list_alt,
-      description:
-          'Monitor pending, running, and failed executions with one-click retry',
+      description: 'Monitor pending, running, and failed executions with one-click retry',
       requiredPermissions: {'trustage_read'},
     ),
     SubFeatureDefinition(

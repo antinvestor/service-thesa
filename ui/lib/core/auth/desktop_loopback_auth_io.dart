@@ -10,12 +10,9 @@ import 'package:flutter_web_auth_2_platform_interface/flutter_web_auth_2_platfor
 /// Routes desktop OAuth through the system browser + localhost loopback
 /// server instead of the embedded `desktop_webview_window` webview.
 ///
-/// The embedded webview spawns a second Flutter engine inside the same
-/// process for its title bar, which intermittently deadlocks on Linux
-/// before the window maps — the auth window never appears and login hangs.
-/// The loopback variant (`FlutterWebAuth2ServerPlugin`) avoids the second
-/// engine entirely: it binds the redirect port, opens the system browser,
-/// and captures the callback request.
+/// Signing in happens in the person's own browser, where they may already
+/// have a session: `FlutterWebAuth2ServerPlugin` binds the redirect port,
+/// opens the browser and captures the callback request.
 ///
 /// Only takes effect on Linux/Windows when [redirectUri] is a localhost
 /// loopback; other platforms keep their native ASWebAuthenticationSession /

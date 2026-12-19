@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:ui';
 
 import 'package:csv/csv.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
@@ -405,9 +405,8 @@ class _EntityListPageState<T> extends State<EntityListPage<T>> {
           children: [
             Text(
               'Rows per page: ',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             DropdownButton<int>(
               value: _pageSize,
@@ -428,9 +427,8 @@ class _EntityListPageState<T> extends State<EntityListPage<T>> {
             const Spacer(),
             Text(
               totalItems == 0 ? '0 items' : '${start + 1}–$end of $totalItems',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(width: 16),
             IconButton(
@@ -667,9 +665,9 @@ class _EditSlideOverState extends State<_EditSlideOver>
                                         Expanded(
                                           child: Text(
                                             entry.description,
-                                            style: Theme.of(
-                                              context,
-                                            ).textTheme.bodySmall,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall,
                                           ),
                                         ),
                                         Text(
@@ -729,9 +727,8 @@ class _EditSlideOverState extends State<_EditSlideOver>
       children: [
         Text(
           field.label,
-          style: Theme.of(
-            context,
-          ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w500),
+          style: Theme.of(context).textTheme.labelMedium
+              ?.copyWith(fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 6),
         switch (field.type) {
