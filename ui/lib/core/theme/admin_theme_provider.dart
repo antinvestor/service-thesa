@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import 'package:antinvestor_ui_core/antinvestor_ui_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/partition/data/partition_repository.dart';

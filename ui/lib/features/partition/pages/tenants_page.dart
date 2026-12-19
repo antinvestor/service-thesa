@@ -1,5 +1,5 @@
 import 'package:antinvestor_api_tenancy/antinvestor_api_tenancy.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -124,15 +124,13 @@ class TenantsPage extends ConsumerWidget {
           );
           ref.invalidate(tenantsProvider);
           if (context.mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Tenant created')));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(content: Text('Tenant created')));
           }
         } catch (e) {
           if (context.mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text('Error: $e')));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text('Error: $e')));
           }
         }
       },

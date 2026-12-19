@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Defines a sub-feature within a service (e.g., "Tenants" under Partition Service).
 /// Each sub-feature maps to an entity list page with CRUD capabilities.

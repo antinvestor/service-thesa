@@ -1,6 +1,6 @@
 import 'package:antinvestor_ui_billing/antinvestor_ui_billing.dart';
 import 'package:antinvestor_ui_core/analytics/analytics_dashboard.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/service_definition.dart';
 import '../../core/services/service_registry.dart';

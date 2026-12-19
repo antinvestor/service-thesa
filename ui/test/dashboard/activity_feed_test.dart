@@ -2,7 +2,7 @@ import 'package:antinvestor_api_audit/antinvestor_api_audit.dart';
 import 'package:antinvestor_ui_audit/antinvestor_ui_audit.dart'
     show auditEntriesProvider;
 import 'package:fixnum/fixnum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';

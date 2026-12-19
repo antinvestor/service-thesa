@@ -1,5 +1,5 @@
 import 'package:antinvestor_api_profile/antinvestor_api_profile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/services/service_definition.dart';
@@ -98,16 +98,14 @@ class _RelationshipsPageState extends ConsumerState<RelationshipsPage> {
               children: [
                 Text(
                   'Search Relationships',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Enter the peer object name and ID to list relationships.',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.onSurfaceMuted,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: AppColors.onSurfaceMuted),
                 ),
                 const SizedBox(height: 16),
                 Row(
@@ -147,9 +145,8 @@ class _RelationshipsPageState extends ConsumerState<RelationshipsPage> {
                   const SizedBox(height: 12),
                   Text(
                     _error!,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: AppColors.error),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.error),
                   ),
                 ],
               ],
@@ -189,9 +186,8 @@ class _RelationshipsPageState extends ConsumerState<RelationshipsPage> {
                     const SizedBox(height: 4),
                     Text(
                       'Try a different peer name or ID.',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.onSurfaceMuted,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: AppColors.onSurfaceMuted),
                     ),
                   ],
                 ),
@@ -445,17 +441,15 @@ class _DetailRow extends StatelessWidget {
             width: 110,
             child: Text(
               label,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
           ),
           Expanded(
             child: Text(
               value,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(fontWeight: FontWeight.w500),
             ),
           ),
         ],

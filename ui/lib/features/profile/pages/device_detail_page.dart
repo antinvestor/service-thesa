@@ -1,6 +1,6 @@
 import 'package:antinvestor_api_device/antinvestor_api_device.dart'
     show DeviceObject, DeviceLog;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -60,9 +60,8 @@ class DeviceDetailPage extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               error.toString(),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
@@ -160,9 +159,8 @@ class _DeviceDetailContent extends StatelessWidget {
                   const SizedBox(width: 12),
                   Text(
                     'IP: ${device.ip}',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.onSurfaceMuted,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.onSurfaceMuted),
                   ),
                 ],
               ],
@@ -269,9 +267,8 @@ class _LogsTab extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               error.toString(),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -333,9 +330,8 @@ class _LogEntry extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   log.lastSeen.isNotEmpty ? log.lastSeen : 'Unknown time',
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.labelMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const Spacer(),
                 if (log.ip.isNotEmpty)
@@ -372,17 +368,15 @@ class _LogEntry extends StatelessWidget {
       children: [
         Text(
           '$label: ',
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: AppColors.onSurfaceMuted),
         ),
         Flexible(
           child: Text(
             value,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(fontWeight: FontWeight.w500),
           ),
         ),
       ],
@@ -532,9 +526,8 @@ class _GeofenceEventsTab extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               error.toString(),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -647,9 +640,8 @@ class _RouteAssignmentsTab extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               error.toString(),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.onSurfaceMuted),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -777,10 +769,8 @@ class _PresenceBadge extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w600,
-            ),
+            style: Theme.of(context).textTheme.labelSmall
+                ?.copyWith(color: color, fontWeight: FontWeight.w600),
           ),
         ],
       ),
@@ -809,9 +799,8 @@ class _InfoCard extends StatelessWidget {
           children: [
             Text(
               title,
-              style: Theme.of(
-                context,
-              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 16),
             for (final (label, value) in rows)

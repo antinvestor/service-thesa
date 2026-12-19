@@ -37,14 +37,16 @@ import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart';
 import 'package:antinvestor_ui_payment/antinvestor_ui_payment.dart';
 import 'package:antinvestor_ui_tenancy/antinvestor_ui_tenancy.dart'
     hide jwtTenantContextProvider, tenancyServiceClientProvider;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/networking/runtime_transport.dart';
 import '../../../core/services/api_config.dart';
 import '../../../core/services/connect_client.dart'
     hide billingServiceClientProvider, notificationServiceClientProvider;
+
 import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart';
+
 import '../../../core/services/tenant_context.dart';
 import '../packs/partition_acceptance_step.dart';
 import '../packs/partition_billing_step.dart';
@@ -812,12 +814,10 @@ class _NotificationProbe implements NotificationChannelProbe {
   );
 
   @override
-  Future<bool> postInbound(
-    PartitionConfigContext context,
-    String channelId,
-  ) => throw UnsupportedError(
-    'Inbound messages are signed with the channel secret, which stays server-side',
-  );
+  Future<bool> postInbound(PartitionConfigContext context, String channelId) =>
+      throw UnsupportedError(
+        'Inbound messages are signed with the channel secret, which stays server-side',
+      );
 }
 
 // ---------------------------------------------------------------------------

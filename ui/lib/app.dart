@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/admin_theme_provider.dart';
+
 import 'package:antinvestor_ui_core/antinvestor_ui_core.dart';
 
 class ThesaApp extends ConsumerWidget {

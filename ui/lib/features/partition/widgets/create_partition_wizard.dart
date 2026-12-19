@@ -1,5 +1,5 @@
 import 'package:antinvestor_api_tenancy/antinvestor_api_tenancy.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 
@@ -228,9 +228,8 @@ class _CreatePartitionWizardState extends State<_CreatePartitionWizard> {
           const SizedBox(height: 4),
           Text(
             _stepTitle,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceMuted),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.onSurfaceMuted),
           ),
         ],
       ),
@@ -364,9 +363,8 @@ class _CreatePartitionWizardState extends State<_CreatePartitionWizard> {
                       const SizedBox(width: 4),
                       Text(
                         'Will be a child of this partition',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.tertiary,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: AppColors.tertiary),
                       ),
                     ],
                   ),
@@ -454,9 +452,8 @@ class _CreatePartitionWizardState extends State<_CreatePartitionWizard> {
             // Support contacts
             Text(
               'Support Contacts',
-              style: Theme.of(
-                context,
-              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             TextFormField(

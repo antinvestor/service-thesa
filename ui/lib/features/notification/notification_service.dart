@@ -1,7 +1,7 @@
 import 'package:antinvestor_ui_core/analytics/analytics_dashboard.dart';
 import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart'
     as notif_lib;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/service_definition.dart';
 import '../../core/services/service_registry.dart';

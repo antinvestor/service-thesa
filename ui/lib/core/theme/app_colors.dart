@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Iron Orbit color palette from the Antinvestor design system.
 /// Each color has a full tonal scale from T0 (darkest) to T100 (lightest).

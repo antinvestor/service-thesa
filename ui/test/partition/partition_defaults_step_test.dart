@@ -102,9 +102,8 @@ void main() {
       for (final requirement in partitionDefaultRequirements)
         requirement.key: 'value-${requirement.key}',
     });
-    final verification = await PartitionDefaultsStep(
-      store: store,
-    ).verify(_context);
+    final verification = await PartitionDefaultsStep(store: store)
+        .verify(_context);
     expect(verification.passed, isTrue);
   });
 

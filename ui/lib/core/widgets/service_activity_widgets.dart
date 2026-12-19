@@ -1,6 +1,6 @@
 import 'package:antinvestor_ui_core/analytics/analytics_models.dart';
 import 'package:antinvestor_ui_core/analytics/time_series_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../services/thesa_analytics_data_source.dart';
 import '../theme/app_colors.dart';
@@ -147,9 +147,8 @@ class _ServiceActivityPanelState extends State<ServiceActivityPanel> {
         children: [
           Text(
             widget.title,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 16),
           FutureBuilder<List<double>>(
@@ -241,9 +240,8 @@ class _ActivityStat extends StatelessWidget {
         ),
         Text(
           value,
-          style: Theme.of(
-            context,
-          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.titleSmall
+              ?.copyWith(fontWeight: FontWeight.w700),
         ),
       ],
     );

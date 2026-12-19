@@ -2,7 +2,7 @@ import 'package:antinvestor_ui_core/analytics/analytics_dashboard.dart';
 import 'package:antinvestor_ui_ledger/antinvestor_ui_ledger.dart' as ledger_lib;
 import 'package:antinvestor_ui_payment/antinvestor_ui_payment.dart'
     as payment_lib;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/service_definition.dart';
 import '../../core/services/service_registry.dart';

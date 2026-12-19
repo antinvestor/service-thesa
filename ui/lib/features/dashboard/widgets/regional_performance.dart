@@ -1,5 +1,5 @@
 import 'package:antinvestor_ui_core/analytics/analytics_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/services/thesa_analytics_data_source.dart';
 import '../../../core/theme/app_colors.dart';
@@ -166,9 +166,8 @@ class _RegionalPerformanceState extends State<RegionalPerformance> {
             children: [
               Text(
                 entry.service,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(fontWeight: FontWeight.w600),
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 8),
@@ -247,9 +246,8 @@ class _ProgressBar extends StatelessWidget {
           child: Text(
             display,
             textAlign: TextAlign.right,
-            style: Theme.of(
-              context,
-            ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.labelSmall
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
       ],

@@ -3,7 +3,7 @@ import 'package:antinvestor_ui_core/antinvestor_ui_core.dart'
     show AdminReturnButton;
 import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart'
     show NotificationBadge;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -292,10 +292,8 @@ class _UserAvatar extends StatelessWidget {
           backgroundColor: AppColors.tertiary,
           child: Text(
             initials.isNotEmpty ? initials : 'A',
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(context).textTheme.labelMedium
+                ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
           ),
         ),
       ],

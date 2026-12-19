@@ -1,28 +1,28 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'service_definition.dart';
 
 /// Callback that builds the analytics page for a service.
-typedef ServiceAnalyticsBuilder =
-    Widget Function(BuildContext context, ServiceDefinition service);
+typedef ServiceAnalyticsBuilder = Widget Function(
+  BuildContext context,
+  ServiceDefinition service,
+);
 
 /// Callback that builds the entity list page for a sub-feature.
-typedef SubFeaturePageBuilder =
-    Widget Function(
-      BuildContext context,
-      ServiceDefinition service,
-      SubFeatureDefinition feature,
-    );
+typedef SubFeaturePageBuilder = Widget Function(
+  BuildContext context,
+  ServiceDefinition service,
+  SubFeatureDefinition feature,
+);
 
 /// Callback that builds a detail page for a specific entity within a sub-feature.
-typedef EntityDetailPageBuilder =
-    Widget Function(
-      BuildContext context,
-      ServiceDefinition service,
-      SubFeatureDefinition feature,
-      String entityId,
-    );
+typedef EntityDetailPageBuilder = Widget Function(
+  BuildContext context,
+  ServiceDefinition service,
+  SubFeatureDefinition feature,
+  String entityId,
+);
 
 /// Registration entry binding a service definition to its page builders.
 class ServiceRegistration {
