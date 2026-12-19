@@ -34,25 +34,27 @@ AuthConfig buildThesaAuthConfig() => AuthConfig(
   redirectScheme: 'org.stawi.thesa',
   redirectUri: _resolveRedirectUri(),
   scopes: const ['openid', 'profile', 'offline_access'],
+  // The sign-in service names each service by its API address and refuses
+  // sign-in when a name is not on this client's list.
   audiences: const [
-    'service_tenancy',
-    'service_device',
-    'service_profile',
-    'service_notification',
-    'service_payment',
-    'service_ledger',
-    'service_setting',
-    'service_file',
-    'service_trustage',
+    'https://api.stawi.org/tenancy',
+    'https://api.stawi.org/devices',
+    'https://api.stawi.org/profile',
+    'https://api.stawi.org/notification',
+    'https://api.stawi.org/payment',
+    'https://api.stawi.org/ledger',
+    'https://api.stawi.org/settings',
+    'https://api.stawi.org/files',
+    'https://api.stawi.org/trustage',
     // The Thesa BFF itself — its analytics endpoints verify tokens with
-    // audience service_thesa.
-    'service_thesa',
+    // this audience.
+    'https://api.stawi.org/thesa',
     // Audit trail service — backs the dashboard activity feed and the
     // audit log screens.
-    'service_audit',
+    'https://api.stawi.org/audit',
     // Geolocation service — backs the Areas, Routes, Events and geo
     // analytics screens.
-    'service_geolocation',
+    'https://api.stawi.org/geolocation',
   ],
 );
 

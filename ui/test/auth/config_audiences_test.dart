@@ -3,37 +3,23 @@ import 'package:thesa/core/auth/runtime_provider.dart';
 
 void main() {
   group('buildThesaAuthConfig audiences', () {
-    test('declares the 12 service-bound audiences required by backends', () {
-      final config = buildThesaAuthConfig();
-      expect(config.audiences, isNotNull);
-      expect(config.audiences, hasLength(12));
+    test('names the 12 services by the addresses sign-in accepts', () {
       expect(
-        config.audiences,
-        containsAllInOrder(const <String>[
-          'service_tenancy',
-          'service_device',
-          'service_profile',
-          'service_notification',
-          'service_payment',
-          'service_ledger',
-          'service_setting',
-          'service_file',
-          'service_trustage',
-          'service_thesa',
-          'service_audit',
-          'service_geolocation',
+        buildThesaAuthConfig().audiences,
+        orderedEquals(const <String>[
+          'https://api.stawi.org/tenancy',
+          'https://api.stawi.org/devices',
+          'https://api.stawi.org/profile',
+          'https://api.stawi.org/notification',
+          'https://api.stawi.org/payment',
+          'https://api.stawi.org/ledger',
+          'https://api.stawi.org/settings',
+          'https://api.stawi.org/files',
+          'https://api.stawi.org/trustage',
+          'https://api.stawi.org/thesa',
+          'https://api.stawi.org/audit',
+          'https://api.stawi.org/geolocation',
         ]),
-      );
-    });
-
-    test('comma-joined form matches the runtime token-exchange payload', () {
-      final config = buildThesaAuthConfig();
-      expect(
-        config.audiences!.join(','),
-        'service_tenancy,service_device,service_profile,service_notification,'
-        'service_payment,service_ledger,service_setting,'
-        'service_file,service_trustage,service_thesa,service_audit,'
-        'service_geolocation',
       );
     });
   });
