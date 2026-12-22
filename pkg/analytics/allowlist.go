@@ -21,6 +21,17 @@ var DefaultAllowedMetricPatterns = []string{
 	`^rpc\.client\.duration$`,
 	`^rpc\.server\.duration$`,
 	`^gocloud\.dev/pubsub/latency$`,
+	// service-payment admin dashboards: the payment, checkout, billing and
+	// ledger apps, provider integrations and the Dodo reconciliation.
+	`^service_payment_.+`,
+	`^prompts_.+`,
+	`^payment_.+`,
+	`^dodo_.+`,
+	`^checkout_.+`,
+	`^provider_.+`,
+	`^queue_messages_.+`,
+	`^webhook_callbacks_.+`,
+	`^markets_enabled_.+`,
 }
 
 // metricAllowlist validates metric names against a set of compiled regexes.

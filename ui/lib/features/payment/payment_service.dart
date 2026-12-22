@@ -1,4 +1,3 @@
-import 'package:antinvestor_ui_core/analytics/analytics_dashboard.dart';
 import 'package:antinvestor_ui_ledger/antinvestor_ui_ledger.dart' as ledger_lib;
 import 'package:antinvestor_ui_payment/antinvestor_ui_payment.dart'
     as payment_lib;
@@ -68,30 +67,11 @@ void registerPaymentService() {
   ServiceRegistry.instance.register(
     ServiceRegistration(
       definition: paymentServiceDef,
-      analyticsBuilder: (context, service) => const AnalyticsDashboard(
-        service: 'payment',
-        title: 'Payment Analytics',
-        // The payment service emits these via frame's tenant-scoped
-        // business metrics (payments_* prefix is gate-allowlisted).
-        charts: [
-          ChartConfig.timeSeries(
-            'payments_initiated_total',
-            label: 'Payments initiated',
-          ),
-          ChartConfig.timeSeries(
-            'payments_succeeded_total',
-            label: 'Payments succeeded',
-          ),
-          ChartConfig.timeSeries(
-            'payments_failed_total',
-            label: 'Payments failed',
-          ),
-          ChartConfig.timeSeries(
-            'payments_amount_total',
-            label: 'Payment amount',
-          ),
-        ],
-      ),
+      // The full payments operations catalog (payment lifecycle, Dodo
+      // reconciliation, provider integrations, checkout) lives beside the
+      // payment UI screens and refreshes itself while open.
+      analyticsBuilder: (context, service) =>
+          const payment_lib.PaymentAnalyticsScreen(),
       featureBuilders: {
         'payments': (context, service, feature) =>
             const payment_lib.PaymentSearchScreen(),
