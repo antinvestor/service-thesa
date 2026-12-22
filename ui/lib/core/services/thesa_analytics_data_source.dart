@@ -2,10 +2,16 @@ import 'package:antinvestor_ui_core/antinvestor_ui_core.dart'
     show ServiceAnalyticsSpec;
 import 'package:antinvestor_ui_audit/antinvestor_ui_audit.dart'
     show auditAnalyticsSpec;
+import 'package:antinvestor_ui_billing/antinvestor_ui_billing.dart'
+    show billingAnalyticsSpec;
 import 'package:antinvestor_ui_files/antinvestor_ui_files.dart'
     show filesAnalyticsSpec;
+import 'package:antinvestor_ui_ledger/antinvestor_ui_ledger.dart'
+    show ledgerAnalyticsSpec;
 import 'package:antinvestor_ui_notification/antinvestor_ui_notification.dart'
     show notificationAnalyticsSpec;
+import 'package:antinvestor_ui_payment/antinvestor_ui_payment.dart'
+    show paymentAnalyticsSpec;
 import 'package:antinvestor_ui_profile/antinvestor_ui_profile.dart'
     show profileAnalyticsSpec;
 import 'package:antinvestor_ui_tenancy/antinvestor_ui_tenancy.dart'
@@ -56,6 +62,9 @@ final registeredAnalyticsSpecs = <ServiceAnalyticsSpec>[
   tenancyAnalyticsSpec,
   profileAnalyticsSpec,
   fortAnalyticsSpec,
+  paymentAnalyticsSpec,
+  billingAnalyticsSpec,
+  ledgerAnalyticsSpec,
 ];
 
 class AdminAnalyticsDataSource extends ThesaAnalyticsDataSource {

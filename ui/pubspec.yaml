@@ -81,14 +81,14 @@ dependencies:
   http: ^1.6.0
 
   # ── Antinvestor UI Libraries (published on pub.dev) ───────────────────────
-  antinvestor_ui_core: ^0.10.0
+  antinvestor_ui_core: ^0.10.1
   antinvestor_ui_profile: ^0.6.0
   antinvestor_ui_device: ^0.6.0
   antinvestor_ui_settings: ^0.6.0
   antinvestor_ui_geolocation: ^0.5.0
-  antinvestor_ui_payment: ^0.6.0
-  antinvestor_ui_ledger: ^0.5.0
-  antinvestor_ui_billing: ^0.4.0
+  antinvestor_ui_payment: ^0.6.1
+  antinvestor_ui_ledger: ^0.5.1
+  antinvestor_ui_billing: ^0.4.1
   antinvestor_ui_notification: ^0.7.0
   antinvestor_ui_files: ^0.5.0
   antinvestor_ui_tenancy: ^0.8.0
