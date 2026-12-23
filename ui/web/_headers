@@ -1,0 +1,29 @@
+# Security and cache headers for the Thesa admin console.
+#
+# Served by the thesa Cloudflare Worker's static assets. Flutter copies
+# web/_headers into build/web, and Workers static assets apply it natively:
+# https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# The Content-Security-Policy mirrors what the console actually loads:
+#   - its own Flutter bundle (self), with inline bootstrap and wasm eval
+#   - CanvasKit from gstatic (script/connect) and Google Fonts
+#     (fonts.googleapis.com CSS, fonts.gstatic.com font files)
+#   - the Stawi API and OAuth endpoints, plus stawi.org favicons
+# Firebase and Google Analytics were removed with the Firebase deploy, so
+# their origins are gone.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.stawi.org https://oauth2.stawi.org https://*.gstatic.com https://*.googleapis.com; img-src 'self' https://stawi.org data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+# Entry points must revalidate so a deploy is picked up on the next load.
+/*.js
+  Cache-Control: no-cache
+/*.json
+  Cache-Control: no-cache
+/*.wasm
+  Cache-Control: no-cache
