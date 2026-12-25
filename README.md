@@ -19,7 +19,7 @@ Flutter UI ──HTTP──▶ Thesa BFF ──OpenAPI/HTTP──▶ profile / p
                         │
                         ├── Keto (authorization, BatchCheck)
                         ├── OIDC (JWT validation via Frame)
-                        └── OpenObserve (OTel metrics, read-only analytics)
+                        └── OTel metrics store (read-only analytics: OpenObserve or Prometheus-compatible, e.g. VictoriaMetrics)
 ```
 
 - **Metadata-driven UI.** Each `definitions/*.yaml` declares one domain (users,
@@ -33,8 +33,9 @@ Flutter UI ──HTTP──▶ Thesa BFF ──OpenAPI/HTTP──▶ profile / p
   batch-checked against Ory Keto using OPL namespaces; resolved capabilities
   are attached to the request context and used by page/action providers to
   filter what the UI sees.
-- **Analytics proxy.** Read-only aggregation over OTel metrics in OpenObserve
-  (Prometheus-compatible API) for dashboards. Disabling or breaking this does
+- **Analytics proxy.** Read-only aggregation over OTel metrics in the
+  configured metrics store (OpenObserve or any Prometheus-compatible API,
+  including VictoriaMetrics) for dashboards. Disabling or breaking this does
   not affect the rest of the BFF — see [Resilience](#resilience) below.
 
 ---
@@ -210,21 +211,42 @@ Docker image: `ghcr.io/antinvestor/service-thesa:<tag>` (built by
 
 ## Deployment
 
-Deployed by FluxCD using the `colony` Helm chart; manifest lives in
-`antinvestor/deployments` at
-`manifests/namespaces/gateway/thesa/service-thesa.yaml`.
+Deployed by FluxCD using the `colony` Helm chart; the manifest lives in
+`stawi-org/deployment.manifests` at `domains/platform/thesa/` (HelmRelease
+`service-thesa` in `${ENV}-platform`, HTTPRoute `service-thesa`, Flux unit
+`${ENV}-platform-thesa`). `docs/platform.md` in that repository is the
+per-service reference.
 
-- **Namespace:** `gateway`
-- **Public hostnames:** `thesa.stawi.org`, `thesa-dev.stawi.org` via
-  Envoy Gateway HTTPRoute on `/api`.
-- **Replicas:** HPA 1-6, target 80% CPU/memory.
-- **Probes:** startup/readiness/liveness all hit `/healthz`.
-- **Secrets:** ESO pulls OpenObserve credentials from Vault at
-  `antinvestor/gateway/thesa/analytics` into the
-  `analytics-credentials-thesa` secret. Stakater Reloader triggers a pod
-  rollout when the secret changes.
-- **Image automation:** `flux image-automation` picks the highest
-  `>=v0.1.0` semver tag from GHCR and rewrites the HelmRelease.
+- **Namespace:** `${ENV}-platform` (prod: `prod-platform`).
+- **Public API:** `https://api.stawi.org/thesa` -> HTTPRoute allow-list:
+  `/thesa/api/analytics/query/*` (-> `/api/analytics/query/*`) and
+  `/thesa/ui/*` (-> `/ui/*`). Health paths (`/livez`, `/readyz`,
+  `/healthz`) are not exposed on the public edge.
+- **Console UI:** `https://thesa.stawi.org` (Cloudflare Worker `thesa`,
+  configured by `ui/wrangler.jsonc`; built with `make ui-build-prod` and
+  deployed with `make cf-deploy`).
+- **Replicas:** 1, PodDisruptionBudget minAvailable 1.
+- **Probes:** startup/readiness on `/readyz`, liveness on `/livez`.
+- **OAuth:** the BFF verifies tokens with resource audience
+  `https://api.stawi.org/thesa` (set by the chart from
+  `oauth2.resourcePath: /thesa`) and issuer `${OIDC_ISSUER}`
+  (`https://stawi.org`). The console signs in as the public client
+  "Thesa Studio" (`c2f4j7au6s7f91uqnomg`), whose recipient audiences include
+  that value. The BFF's own client is the seeded `service-thesa`.
+- **Analytics:** the image's `config.yaml` defaults to OpenObserve; in the
+  k3s cluster the release overrides `ANALYTICS_BACKEND_TYPE=prometheus` and
+  `ANALYTICS_BACKEND_URL=http://vmsingle.telemetry.svc:8428` (VictoriaMetrics;
+  the `allow-thesa-to-vmsingle` NetworkPolicy in the telemetry namespace opens
+  port 8428 to the pod).
+- **Secrets:** `hydra-webhook-psk` (private_key_jwt signer via
+  `accounts.stawi.org`). No database, no queue, no migration Job and no
+  permission manifest (`migration.enabled: false`,
+  `permissionsRegistrationUrl: ""`).
+- **Image automation:** `ImageRepository`/`ImagePolicy service-thesa` in
+  `shared/core/configs/image-automation/policies.yaml` picks the highest
+  `>=0.1.74 <1.0.0` semver tag from GHCR; the ImageUpdateAutomation commits
+  the tag and digest to `flux/image-updates`, which is validated and merged
+  by the `image-updates` workflow.
 
 ### Release flow
 
