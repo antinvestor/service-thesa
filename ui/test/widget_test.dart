@@ -82,22 +82,52 @@ void main() {
     },
   );
 
-  test('runtime refreshing state collapses to thesa-level loading', () async {
+  test('runtime refreshing keeps the thesa session authenticated', () async {
     final rt = MockAuthRuntime.authenticated();
     final container = containerWith(rt);
 
     await container.read(authStateProvider.future);
 
-    // Drive the runtime into a transient refreshing state; thesa's
-    // adapter must map this to `AuthState.loading`, not unauthenticated,
-    // so the router doesn't bounce the user to /login mid-refresh.
+    // A background token refresh belongs to the active session; the router
+    // must not bounce the operator to /splash or /login mid-refresh.
     rt.setAuthState(runtime.AuthState.refreshing);
-    // Allow the subscription to settle.
+    await Future<void>.delayed(Duration.zero);
+
+    expect(
+      container.read(authStateProvider),
+      const AsyncValue<AuthState>.data(AuthState.authenticated),
+    );
+  });
+
+  test('cold-start restore error stays loading, not unauthenticated', () async {
+    final rt = MockAuthRuntime(initialState: runtime.AuthState.initializing);
+    final container = containerWith(rt);
+    final sub = container.listen(authStateProvider, (_, _) {});
+    addTearDown(sub.close);
+
+    await container.read(authStateProvider.future);
+    rt.setAuthState(runtime.AuthState.error);
     await Future<void>.delayed(Duration.zero);
 
     expect(
       container.read(authStateProvider),
       const AsyncValue<AuthState>.data(AuthState.loading),
+    );
+  });
+
+  test('transient error after sign-in does not sign the user out', () async {
+    final rt = MockAuthRuntime.authenticated();
+    final container = containerWith(rt);
+    final sub = container.listen(authStateProvider, (_, _) {});
+    addTearDown(sub.close);
+
+    await container.read(authStateProvider.future);
+    rt.setAuthState(runtime.AuthState.error);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(
+      container.read(authStateProvider),
+      const AsyncValue<AuthState>.data(AuthState.authenticated),
     );
   });
 }

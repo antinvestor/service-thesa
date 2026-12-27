@@ -45,6 +45,7 @@ import 'core/services/permission_checker.dart';
 import 'core/services/tenant_context.dart';
 import 'core/services/thesa_analytics_data_source.dart';
 import 'features/audit/audit_service.dart';
+import 'features/auth/data/auth_state_provider.dart';
 import 'features/billing/billing_service.dart';
 import 'features/files/files_service.dart';
 import 'features/fort/fort_service.dart';
@@ -114,8 +115,9 @@ Future<void> main() async {
         // Batch permission check at startup — routed through the
         // runtime's fetch so the access token stays inside the runtime.
         userPermissionsProvider.overrideWith((ref) async {
+          final auth = ref.watch(authStateProvider).value;
+          if (auth != AuthState.authenticated) return const <String>{};
           final runtime = ref.watch(authRuntimeProvider);
-          if (!runtime.isAuthenticated) return const <String>{};
           final checker = RuntimePermissionBatchChecker(
             runtime,
             ApiConfig.thesaBaseUrl,

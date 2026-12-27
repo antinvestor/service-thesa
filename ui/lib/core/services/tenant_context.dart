@@ -1,6 +1,8 @@
 import 'package:antinvestor_auth_runtime/antinvestor_auth_runtime.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/auth/data/auth_state_provider.dart' as app_auth;
+
 /// Represents the active tenant/partition context for the admin console.
 class TenantContext {
   const TenantContext({
@@ -51,10 +53,14 @@ class TenantContext {
 /// via `getClaims()` / `getUserClaims()` without letting the raw token
 /// cross back into application code.
 final jwtTenantContextProvider = FutureProvider<TenantContext>((ref) async {
-  final runtime = ref.watch(authRuntimeProvider);
-  if (!runtime.isAuthenticated) {
+  // Recompute whenever auth changes so a context read while the session was
+  // still settling is not cached as empty. A background refresh stays
+  // authenticated.
+  final auth = ref.watch(app_auth.authStateProvider).value;
+  if (auth != app_auth.AuthState.authenticated) {
     return const TenantContext(tenantId: '', partitionId: '');
   }
+  final runtime = ref.watch(authRuntimeProvider);
 
   try {
     final claims = await runtime.getClaims();

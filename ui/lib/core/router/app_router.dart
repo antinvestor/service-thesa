@@ -64,11 +64,13 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/'}) {
         return '/login';
       }
 
-      // Determine auth status with proper loading handling
-      final isLoading = authState.isLoading;
-      final isAuthenticated =
-          authState.whenOrNull(data: (s) => s == AuthState.authenticated) ??
-          false;
+      // Determine auth status with proper loading handling. A previously
+      // authenticated operator stays in the app while the runtime refreshes
+      // in the background; only an unsettled/cold-start state waits on
+      // splash.
+      final isLoading =
+          authState.isLoading || authState.value == AuthState.loading;
+      final isAuthenticated = authState.value == AuthState.authenticated;
 
       // While auth is loading, send to splash unless already there or on
       // the callback route (which needs to complete the OAuth flow).

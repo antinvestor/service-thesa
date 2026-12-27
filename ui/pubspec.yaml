@@ -70,7 +70,7 @@ dependencies:
   printing: ^5.14.2
   shared_preferences: ^2.3.2
 
-  antinvestor_auth_runtime: ^0.6.1
+  antinvestor_auth_runtime: ^0.7.0
   # Used directly by lib/core/auth/desktop_loopback_auth_io.dart to route
   # Linux/Windows OAuth through the system browser + loopback server.
   flutter_web_auth_2: ^6.1.0
