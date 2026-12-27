@@ -133,10 +133,10 @@ packages:
     dependency: "direct main"
     description:
       name: antinvestor_auth_runtime
-      sha256: "60931caad3a10883aa2d29d9ce63ff49642ecdf0d324c60514b57abd6845c644"
+      sha256: "5642c3c6fd920eae4f82605208da6561f18cde2efd9b27ae2eddc761119410c9"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.1"
+    version: "0.7.0"
   antinvestor_ui_audit:
     dependency: "direct main"
     description:

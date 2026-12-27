@@ -13,17 +13,38 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// — the runtime owns all OAuth + refresh logic.
 enum AuthState { authenticated, unauthenticated, loading }
 
-AuthState _map(runtime.AuthState s) {
+/// Maps the runtime snapshot to the thesa tri-state. A background token
+/// refresh belongs to an active session, and a session-restore error is not
+/// a sign-out; only an explicit `unauthenticated` runtime state is.
+AuthState _initialState(runtime.AuthState s) {
   switch (s) {
     case runtime.AuthState.authenticated:
+    case runtime.AuthState.refreshing:
       return AuthState.authenticated;
     case runtime.AuthState.unauthenticated:
       return AuthState.unauthenticated;
     case runtime.AuthState.initializing:
-    case runtime.AuthState.refreshing:
-      return AuthState.loading;
     case runtime.AuthState.error:
+      return AuthState.loading;
+  }
+}
+
+/// Applies a runtime transition while preserving an already-known session
+/// through transient states (initializing, refreshing, or an infrastructure
+/// error) so a signed-in operator is never bounced to `/login`.
+AuthState _map(runtime.AuthState s, AuthState previous) {
+  switch (s) {
+    case runtime.AuthState.authenticated:
+    case runtime.AuthState.refreshing:
+      return AuthState.authenticated;
+    case runtime.AuthState.unauthenticated:
       return AuthState.unauthenticated;
+    case runtime.AuthState.initializing:
+      return previous == AuthState.authenticated
+          ? AuthState.authenticated
+          : AuthState.loading;
+    case runtime.AuthState.error:
+      return previous;
   }
 }
 
@@ -40,14 +61,15 @@ class AuthStateNotifier extends AsyncNotifier<AuthState> {
     _sub?.cancel();
     _sub = rt.authStateStream.listen((rs) {
       if (!ref.mounted) return;
-      state = AsyncValue.data(_map(rs));
+      final previous = state.value ?? _initialState(rt.state);
+      state = AsyncValue.data(_map(rs, previous));
     });
     ref.onDispose(() {
       _sub?.cancel();
       _sub = null;
     });
 
-    return _map(rt.state);
+    return _initialState(rt.state);
   }
 
   /// Trigger login via the runtime.
@@ -57,7 +79,7 @@ class AuthStateNotifier extends AsyncNotifier<AuthState> {
       final rt = ref.read(runtime.authRuntimeProvider);
       await rt.ensureAuthenticated();
       if (!ref.mounted) return;
-      state = AsyncValue.data(_map(rt.state));
+      state = AsyncValue.data(_initialState(rt.state));
     } catch (e, stack) {
       debugPrint('[Auth] Login failed: $e');
       if (ref.mounted) {

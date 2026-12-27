@@ -148,7 +148,8 @@ class MockAuthRuntime implements AuthRuntime {
   AuthState get state => _state;
 
   @override
-  bool get isAuthenticated => _state == AuthState.authenticated;
+  bool get isAuthenticated =>
+      _state == AuthState.authenticated || _state == AuthState.refreshing;
 
   @override
   Stream<AuthState> get authStateStream => _stateController.stream;
